@@ -471,7 +471,14 @@ Defined in [`forensics/config.py`](forensics/config.py) and executed in [`forens
   - **Quality Gate Short-Circuit:** If [`preprocessor.py`](forensics/preprocessor.py) returns `RECAPTURE_REQUIRED` (e.g., severe blur `< 45.0` Laplacian variance or >20% camera glare on physical captures), `calculate_composite_risk()` immediately returns `RECAPTURE REQUIRED` with `R-QG` guidance instead of misclassifying low-quality captures as fraud.
 - **Explainable Output:** Every assessment emits structured `reasons` objects (`id`, `title`, `category`, `severity`, `impactScore`, `featureWeight`, `description`, `evidence`, `sourceModule`) rendered by [`ReasonCard.tsx`](identity-screening-app-completed/identity-screening-app/src/components/ReasonCard.tsx).
 
-<!-- IMPL_OCR_MRZ_QR -->
+### 16.4 OCR, ICAO 9303 MRZ, Aadhaar Verhoeff, and Barcode Verification
+
+- **Local CPU OCR ([`ocr_engine.py`](forensics/ocr_engine.py)):** Uses `RapidOCR` (`rapidocr-onnxruntime`) to extract Name, DOB, Document/ID Number, Expiry Date, Issue Date, Address, Gender, and Document Type without cloud API keys. Includes contrast normalization fallbacks and noise-line rejection (`_is_rejected_name_line()`).
+- **Indian National ID Checksums (v4.0 [`ocr_engine.py`](forensics/ocr_engine.py)):**
+  - **UIDAI Aadhaar:** Implements the full **Verhoeff dihedral-group ($D_5$) checksum** (`_VERHOEFF_D`, `_VERHOEFF_P`, `_VERHOEFF_INV`) via `validate_verhoeff_checksum()` on 12-digit numbers.
+  - **PAN Card:** Structural and entity-type validation via `validate_pan_document()`.
+- **ICAO Doc 9303 MRZ Engine ([`mrz_engine.py`](forensics/mrz_engine.py)):** Computes modulo-10 check digits with repeating weights `[7, 3, 1]` across **TD3** (Passports: 2 lines x 44 chars), **TD1** (National IDs: 3 lines x 30 chars), and **TD2** (IDs/Visas: 2 lines x 36 chars). Returns `VERIFIED`, `FAILED`, `INVALID`, or `NOT_APPLICABLE` (non-MRZ IDs are *not* penalized).
+- **1D/2D Barcode & Aadhaar QR ([`barcode_engine.py`](forensics/barcode_engine.py)):** Uses `zxing-cpp` and OpenCV to decode QR, PDF417, DataMatrix, Aztec, Code 128, Code 39, and EAN-13. In v4.0, `parse_aadhaar_qr_payload()` parses UIDAI `<PrintLetterBarcodeData ... />` XML attributes (masked UID, name, DOB/YOB, gender, address) and cross-matches decoded payloads against OCR fields (`MATCH`, `MISMATCH`, `INVALID`, `NOT_FOUND`).
 
 <!-- IMPL_BIOMETRICS -->
 
