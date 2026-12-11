@@ -202,7 +202,21 @@ Five core papers form the primary analytical backbone of [`SIH26188_Research_Roa
 | **P4** | Tian, Zhang, Wang, & Sun (2020) | *Face Anti-Spoofing by Learning Polarization Cues in a Real-World Scenario* | Face PAD (Polarization Hardware Sensor) | **Full PDF in repo** ([7 pp.](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf)) |
 | **P5** | Ruiz, Tapia, Soto, & Busch (Nov 2025) | *Identity Card Presentation Attack Detection: A Systematic Review* | ID Card PAD PRISMA SLR (29 studies) | **Full PDF in repo** ([22 pp.](Real_one_fake_Detection.pdf)) |
 
-<!-- LIT_P5_RUIZ -->
+### 8.1 Ruiz, Tapia, Soto, & Busch (2025) — Identity Card PAD Systematic Review (`P5`)
+
+- **Source File:** [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (22 pages, 50+ references, `arXiv:2511.06056`)
+- **Methodology:** PRISMA-compliant Systematic Literature Review covering **29 primary studies** (16 methodology papers and 13 dataset papers) published between 2020 and 2025.
+- **Methodological Evolution Traced:**
+  1. **Generic CNN Classifiers & Multi-Stage Hybrids:** MobileNetV2/CNN pipelines separating composite attacks from physical print/screen attacks (e.g., two-stage Chilean ID card systems).
+  2. **Forensic Micro-Artefact & Texture Disentanglement:** Frequency-domain analysis (DCT/DFT), moiré/halftone detection, pixel-wise supervision, and multi-modal trace disentanglement (MMDT with ViT-B16).
+  3. **Foundation Models & Privacy-Preserving Patch Learning:** Frozen/adapted **DINOv2** and **CLIP** backbones achieving strong cross-domain generalization (reported EERs of **1.3%–4.3%** when fine-tuned), alongside **FakeIDet** (0% ID-level EER on 48,400 anonymized patches from 30 bona fide Spanish IDs vs. 33.3% EER on whole images).
+- **Competition Benchmarks Cited:**
+  - *IJCB PAD-ID-card 2024:* Best team EER **21.87%**.
+  - *IJCB PAD-ID-card 2025:* Best Track 1 (private/closed data) EER **11.34%**; Track 2 (open-set generalization) EER **6.36%**.
+- **Three Named Field Paradoxes (Section VII):**
+  - **The Reality Gap:** Over 60% of methodology papers evaluate on private in-house datasets, creating an "abyssal performance divide" relative to public mock-up benchmarks.
+  - **The Synthetic Utility Gap:** Perceptual image realism metrics (e.g., FID) fail to predict downstream forensic utility; models trained on synthetic GAN outputs risk overfitting to generator artifacts rather than real attack cues.
+  - **The Paradigm & XAI Gap:** Foundation models generalize better than scratch-trained CNNs, yet forensically-aware XAI (attributing pixel-level artifacts rather than generic heatmaps) remains largely unsolved.
 
 <!-- LIT_P3_BAWEJA -->
 
