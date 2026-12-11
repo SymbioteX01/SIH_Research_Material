@@ -561,7 +561,35 @@ The repository includes synthetic verification images and generated Error Level 
 </p>
 <p align="center"><em>Left: Synthetic passport ELA overlay (<code>heatmap_1dbdca301d.jpg</code>). Right: Synthetic driver license ELA overlay flagging spliced photo region (<code>heatmap_bde4b29abb.jpg</code>).</em></p>
 
-<!-- WORKFLOW_MERMAID -->
+### 18.2 End-to-End Screening Pipeline Workflow
+
+The diagram below illustrates the implemented **v4.0 multi-modal screening pipeline** across [`forensics/`](forensics/), showing how quality gating, document forensics, biometric verification, and cybercrime escalation connect:
+
+```mermaid
+flowchart TD
+    A["Document Upload / Capture (.jpg, .png, .webp, .pdf)"] --> B["validation.py: MIME Check + PDF Render + SHA-256"]
+    B --> C["document_source.py: Physical / Scan / PDF / Screenshot"]
+    C --> D["preprocessor.py: Source-Aware Quality Gate"]
+    D -->|Fail| R["RECAPTURE REQUIRED (Early Exit)"]
+    D -->|Pass| E["ocr_engine.py: RapidOCR + Verhoeff / PAN Parse"]
+    D -->|Pass| F["mrz_engine.py: ICAO 9303 TD1/TD2/TD3 Checksums"]
+    D -->|Pass| G["barcode_engine.py: zxing-cpp QR / PDF417 Cross-Match"]
+    D -->|Pass| H["analyzer.py + visualizer.py: ELA + Texture Heatmap"]
+    L["Live Selfie / Video Frames"] --> M["liveness_engine.py: EAR Blink + Yaw Pose"]
+    L --> N["face_engine.py: YuNet Crop + SFace 128-D Match"]
+    E --> N
+    E --> K["risk_engine.py: Weighted Composite Risk (35/25/25/15)"]
+    F --> K
+    G --> K
+    H --> K
+    M --> K
+    N --> K
+    K --> T1["VERIFIED (0 - 28.0)"]
+    K --> T2["SUSPICIOUS (28.1 - 58.0 -> Human Review)"]
+    K --> T3["HIGH RISK (> 58.0 -> Escalate)"]
+    T2 --> P["reporting_engine.py: ReportLab PDF + JSON Dossier"]
+    T3 --> P
+```
 
 [Back to Contents](#top)
 
