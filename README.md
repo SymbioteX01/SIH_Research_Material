@@ -79,7 +79,30 @@ This repository documents the investigation and prototyping of a **multi-modal, 
 
 ---
 
-<!-- SECTION_3_BACKGROUND -->
+## 3. Background and Problem Context
+
+### Official Problem Statement Metadata
+
+Per [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md), the repository targets **SIH26188** from **Smart India Hackathon 2026**:
+
+| Attribute | Value | Verification Status |
+|---|---|---|
+| **Problem Statement Code** | `SIH26188` | Confirmed in planning docs (`[SIH-CONFIRMED]` tag in architecture spec) |
+| **Title** | AI-Based Fake Identity & Document Screening System | Confirmed in planning docs |
+| **Track / Theme** | Software / Smart Automation | Confirmed in planning docs |
+| **Sponsoring Ministry** | Ministry of Home Affairs (MHA), Government of India | Confirmed in planning docs |
+
+### Confirmed vs. Inferred Operational Problem Statement
+
+[`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md#L42-L52) explicitly notes that the verbatim portal *Background / Description / Expected Solution* paragraphs could not be retrieved from public mirrors at the time of authoring. Accordingly, the working operational context is documented transparently as an **inferred scope** based on the MHA internal-security, immigration, and field-verification domain:
+
+- **Operational Setting:** Verification officers, police verification desks, border/immigration checkpoints, and institutional KYC desks reviewing identity documents (passports, national IDs such as Aadhaar/PAN, driving licences) alongside a live selfie.
+- **Core Failure Mode Addressed:** Attackers combine altered/forged documents with spoofed selfies, while conventional binary classifiers fail on *unseen* forgery techniques and opaque risk scores give human officers no inspectable evidence trail.
+- **Human-in-the-Loop Constraint:** Both the architecture specification and the implemented Cybercrime Reporting Engine enforce **decision-support** rather than autonomous accusation—flagging anomalies for authorized human review without automated submission to law-enforcement databases.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_4_OBJECTIVES -->
 
