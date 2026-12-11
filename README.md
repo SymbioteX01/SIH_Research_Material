@@ -660,7 +660,47 @@ SIH_Research_Material/
 
 ---
 
-<!-- SECTION_20_SETUP_API_MISSING -->
+## 20. Prototype Setup, API Reference, and Missing Assets
+
+### 20.1 Running the Full-Stack Prototype (`identity-screening-app-completed`)
+
+Per [`identity-screening-app/README.md`](identity-screening-app-completed/identity-screening-app/README.md), [`requirements.txt`](identity-screening-app-completed/identity-screening-app/backend/requirements.txt), and [`package.json`](identity-screening-app-completed/identity-screening-app/package.json):
+
+#### Prerequisites
+- **Python 3.10+** (tested on Python 3.12)
+- **Node.js 18+** (tested on Node v24)
+
+#### Backend (FastAPI v2.0)
+```bash
+cd identity-screening-app-completed/identity-screening-app/backend
+pip install -r requirements.txt
+python main.py
+```
+- API server runs on `http://localhost:8000` (interactive OpenAPI docs at `http://localhost:8000/docs`).
+- Run unit and E2E tests:
+```bash
+python test_pipeline.py
+python test_e2e.py
+```
+
+#### Frontend (React 19 + Vite 8 + Tailwind v4)
+```bash
+cd identity-screening-app-completed/identity-screening-app
+npm install
+npm run dev
+```
+- Development UI runs on `http://localhost:5173`. Production build: `npm run build` (`tsc -b && vite build`).
+
+> [!NOTE]
+> The root [`forensics/`](forensics/) v4.0 modules additionally import `pypdfium2` and `pypdf` for PDF rendering (`validation.py`), which are not listed in the v2.0 `backend/requirements.txt`. Install `pypdfium2` and `pypdf` if running the v4.0 root engine directly.
+
+<!-- API_REF -->
+
+<!-- MISSING_ASSETS -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_21_REFERENCES -->
 
