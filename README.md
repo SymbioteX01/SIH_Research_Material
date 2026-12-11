@@ -185,7 +185,36 @@ To prevent dataset leakage and memorization, [`SIH26188_Research_Roadmap(Claude 
 
 ---
 
-<!-- SECTION_8_LIT_REVIEW -->
+## 8. Literature Review
+
+### Corpus Scope and Source Provenance
+
+Five core papers form the primary analytical backbone of [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md), supplemented by an extended 10-paper reading matrix in [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf).
+
+> [!NOTE]
+> **Provenance Transparency:** Of the 5 core papers analyzed in the project roadmaps, **3 full PDFs are stored directly in this repository**, while **2 core papers** (Dai et al., 2025 and Zhang et al., 2025) are documented via detailed summaries in the roadmap files because their standalone PDFs are not present (note the 2-byte placeholder [`ML ForgeryDetection`](ML%20ForgeryDetection)). Only 2 of the 5 core papers directly study *identity-document* forgery; the remaining 3 cover *face* presentation attacks or general identity-fraud taxonomies.
+
+| Ref ID | Authors & Year | Title | Domain | Repo File Status |
+|---|---|---|---|---|
+| **P1** | Zhang, Gill, Liu, & Anwar (Jan 2025) | *AI-Based Identity Fraud Detection: A Systematic Review* | General Identity Fraud SLR (43 papers) | Summarized in roadmap; PDF not in repo (`arXiv:2501.09239`) |
+| **P2** | Dai, Alonso, & Gutiérrez-Meana (2025) | *A Machine Learning Framework for Forgery Detection in Digital ID Documents* | Deployed Digital ID Forgery Pipeline (IMPULSE) | Summarized in roadmap; [`ML ForgeryDetection`](ML%20ForgeryDetection) is 2-byte placeholder |
+| **P3** | Baweja, Oza, Perera, & Patel (2020) | *Anomaly Detection-Based Unknown Face Presentation Attack Detection* | Face PAD (One-Class Anomaly Detection) | **Full PDF in repo** ([9 pp.](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf)) |
+| **P4** | Tian, Zhang, Wang, & Sun (2020) | *Face Anti-Spoofing by Learning Polarization Cues in a Real-World Scenario* | Face PAD (Polarization Hardware Sensor) | **Full PDF in repo** ([7 pp.](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf)) |
+| **P5** | Ruiz, Tapia, Soto, & Busch (Nov 2025) | *Identity Card Presentation Attack Detection: A Systematic Review* | ID Card PAD PRISMA SLR (29 studies) | **Full PDF in repo** ([22 pp.](Real_one_fake_Detection.pdf)) |
+
+<!-- LIT_P5_RUIZ -->
+
+<!-- LIT_P3_BAWEJA -->
+
+<!-- LIT_P4_TIAN -->
+
+<!-- LIT_SECONDARY -->
+
+<!-- LIT_MATRIX -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_9_ATTACK_TAXONOMY -->
 
