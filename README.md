@@ -453,7 +453,23 @@ Inside [`identity-screening-app-completed/identity-screening-app/`](identity-scr
   - **Offline Demo Fixtures ([`mockData.ts`](identity-screening-app-completed/identity-screening-app/src/data/mockData.ts)):** Embedded inline SVG mock documents (e.g., *Republic of Cyberia* passport) for reliable client-side walkthroughs.
 - **Backend Stack ([`backend/main.py`](identity-screening-app-completed/identity-screening-app/backend/main.py)):** FastAPI `2.0.0` service with CORS middleware, static serving (`/static/heatmaps`, `/static/reports`), 9 modules in `backend/forensics/`, unit tests ([`test_pipeline.py`](identity-screening-app-completed/identity-screening-app/backend/test_pipeline.py)), and E2E integration tests ([`test_e2e.py`](identity-screening-app-completed/identity-screening-app/backend/test_e2e.py)).
 
-<!-- IMPL_RISK_XAI -->
+### 16.3 Risk Scoring Weights, Thresholds, and XAI Output
+
+Defined in [`forensics/config.py`](forensics/config.py) and executed in [`forensics/risk_engine.py`](forensics/risk_engine.py), the v4.0 composite risk engine aggregates four weighted dimensions on a **0–100 risk scale** (higher = more suspicious):
+
+| Risk Dimension | Weight (`RISK_CONFIG`) | Primary Inputs | Escalation / Override Conditions |
+|---|---|---|---|
+| **Document Authenticity (ELA)** | `35%` | JPEG quality-90 ELA std-dev (`42.0` threshold), 32x32 texture variance (`32.0`), Sobel edges (`80.0`) | High tampering score feeds directly into composite risk |
+| **Data Consistency & Checksums** | `25%` | Aadhaar Verhoeff checksum, ICAO 9303 MRZ status, `zxing-cpp` QR/barcode match, OCR readability | Verhoeff failure (`90.0`), MRZ `FAILED` (`85.0`), Barcode `MISMATCH` (`80.0`), unreadable OCR (`40.0`) |
+| **Biometric Face Match** | `25%` | YuNet detection + SFace 128-D cosine similarity (`>= 70.0%` pass, `60.0%–69.9%` warn) | Similarity `< 70.0%` or `FAILED` forces `face_risk >= 75.0` |
+| **Active 3D Liveness** | `15%` | EAR blink count (`required_blinks: 2`, threshold `0.20`) & head yaw (`14.0°`, 30s timeout) | Failed liveness forces `liveness_risk = 88.0` |
+
+- **Decision Tiers (`RISK_CONFIG`):**
+  - `0.0 – 28.0`: **`VERIFIED`** (`LOW` risk)
+  - `28.1 – 58.0`: **`SUSPICIOUS`** (`MEDIUM` risk — routed for manual review)
+  - `> 58.0`: **`HIGH RISK`** (recommended rejection / escalation)
+  - **Quality Gate Short-Circuit:** If [`preprocessor.py`](forensics/preprocessor.py) returns `RECAPTURE_REQUIRED` (e.g., severe blur `< 45.0` Laplacian variance or >20% camera glare on physical captures), `calculate_composite_risk()` immediately returns `RECAPTURE REQUIRED` with `R-QG` guidance instead of misclassifying low-quality captures as fraud.
+- **Explainable Output:** Every assessment emits structured `reasons` objects (`id`, `title`, `category`, `severity`, `impactScore`, `featureWeight`, `description`, `evidence`, `sourceModule`) rendered by [`ReasonCard.tsx`](identity-screening-app-completed/identity-screening-app/src/components/ReasonCard.tsx).
 
 <!-- IMPL_OCR_MRZ_QR -->
 
