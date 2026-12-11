@@ -520,7 +520,22 @@ Implemented in [`forensics/reporting_engine.py`](forensics/reporting_engine.py) 
 > [!CAUTION]
 > [`data/users.json`](data/users.json), [`data/verifications.json`](data/verifications.json), and [`faces/`](faces/) represent local runtime test state persisted by [`forensics/auth_engine.py`](forensics/auth_engine.py) and [`forensics/face_engine.py`](forensics/face_engine.py). Treat these artifacts strictly as non-public test/verification fixtures and do not redistribute facial crops.
 
-<!-- ARTIFACTS_DUPS -->
+### 17.2 Duplicate Files and Structural Relationships
+
+A full SHA-256 content audit across all **199 tracked files** identified **14 exact duplicate groups** plus several evolved module pairs. In accordance with repository preservation rules, no files have been deleted; their exact relationships are documented below:
+
+#### Exact Byte-Identical Duplicate Groups (SHA-256 Verified)
+- **Repeated Document Face Crops (`faces/`):** Because test runs re-uploaded the same test documents repeatedly with UUID-suffixed filenames (`doc_face_<10-hex>.jpg`), **9 duplicate hash clusters** account for 60 of the 65 `doc_face_*.jpg` files (e.g., two clusters of `15` identical copies at `4,065 B` and `9,023 B`, one cluster of `10` copies at `20,816 B`, and smaller clusters of `7`, `5`, `3`, `3`, `2`, `2` copies). All `33` `selfie_face_*.jpg` files are unique.
+- **Repeated E2E Heatmap Artifacts (`backend/static/heatmaps/`):** `6` heatmap files (`heatmap_301d43c456.jpg`, `393023d36d.jpg`, `8b9583a45d.jpg`, `9a4d2afec6.jpg`, `ea9ff95a82.jpg`, `f77e1c7d5d.jpg`) share the exact same SHA-256 (`798,172 B`), produced by repeated runs on the same test document.
+- **Identical Shared Modules & Icons:**
+  - [`forensics/__init__.py`](forensics/__init__.py) == [`identity-screening-app/.../backend/forensics/__init__.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/__init__.py) (`36 B`)
+  - [`forensics/visualizer.py`](forensics/visualizer.py) == [`identity-screening-app/.../backend/forensics/visualizer.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/visualizer.py) (`2,197 B`)
+  - [`public/favicon.svg`](public/favicon.svg) == [`identity-screening-app/.../public/favicon.svg`](identity-screening-app-completed/identity-screening-app/public/favicon.svg) (`9,522 B`)
+  - [`public/icons.svg`](public/icons.svg) == [`identity-screening-app/.../public/icons.svg`](identity-screening-app-completed/identity-screening-app/public/icons.svg) (`5,055 B`)
+
+#### Evolved / Divergent File Pairs
+- **v2.0 vs. v4.0 Forensic Modules:** Seven modules (`analyzer.py`, `barcode_engine.py`, `mrz_engine.py`, `ocr_engine.py`, `preprocessor.py`, `reporting_engine.py`, `validation.py`) exist in both [`backend/forensics/`](identity-screening-app-completed/identity-screening-app/backend/forensics/) (v2.0 app baseline) and root [`forensics/`](forensics/) (v4.0 expanded engine adding Aadhaar Verhoeff/QR, PDF rendering, source classification, and ID masking).
+- **Roadmap Markdown vs. PDF Export:** [`SIH26188_Research_Roadmap.pdf`](SIH26188_Research_Roadmap.pdf) (31 pages) is a paginated PDF rendering of [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) (668 lines).
 
 [Back to Contents](#top)
 
