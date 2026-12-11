@@ -141,7 +141,22 @@ The literature synthesis and architectural design documents investigate five spe
 
 ---
 
-<!-- SECTION_6_SCOPE -->
+## 6. Research Scope and Non-Goals
+
+Both [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) enforce strict scope discipline matched to a 6-member undergraduate engineering team and local CPU/browser hardware.
+
+| Dimension | In Scope | Explicitly Out of Scope (Non-Goals) |
+|---|---|---|
+| **Model Training** | Frozen pretrained models (ONNX OCR, YuNet, SFace, MediaPipe; planned DINOv2) + classical CV / lightweight fitting | Training deep CNN/ViT backbones from scratch or GAN-based synthetic data generation at scale |
+| **Capture Hardware** | Standard smartphone cameras, flatbed scans, digital PDFs/e-cards, and browser webcams | Specialized hardware sensors such as polarization cameras (Tian et al., 2020) or NFC e-Passport chip readers |
+| **Identity Verification** | Algorithmic document forensics, checksum/QR validation, 1:1 face matching, and active motion liveness | Live queries against restricted government identity registries (UIDAI, passport databases, police records) |
+| **Attack Coverage** | Digital tampering/splicing (ELA), MRZ/Verhoeff/QR manipulation, face mismatch, basic photo/replay liveness | Production-grade detection of high-PPI screen recapture, face morphing, adversarial noise, or full synthetic identities |
+| **Operational Decision** | Decision-support risk tiers (`VERIFIED`, `SUSPICIOUS`, `HIGH RISK`, `RECAPTURE REQUIRED`) and investigator dossiers | Autonomous legal accusations or automated submissions to law-enforcement APIs |
+| **Dataset Ethics** | Synthetic test cards, public mock-up benchmarks, and consented internal test fixtures | Scraping or redistributing real citizens' government ID documents |
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_7_METHODOLOGY -->
 
