@@ -812,7 +812,16 @@ To maintain strict factual accuracy, the following referenced materials are **no
 - **Synthetic & Demo Evaluation Limits:** Existing E2E test suites ([`test_pipeline.py`](identity-screening-app-completed/identity-screening-app/backend/test_pipeline.py), [`test_e2e.py`](identity-screening-app-completed/identity-screening-app/backend/test_e2e.py)) validate functional correctness on synthetic OpenCV-generated passport and driver-license images rather than measuring field-wide APCER/BPCER/EER.
 - **OCR Cascade Sensitivity:** Downstream MRZ, Verhoeff, and barcode cross-matching depend on OCR legibility; severely blurred or skewed inputs are intentionally intercepted by the Quality Gate (`RECAPTURE REQUIRED`) before scoring.
 
-<!-- FUTURE_DIRECTIONS -->
+### 23.2 Future Research and Engineering Directions
+
+Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) and the open gaps in [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md):
+
+1. **Learned Multimodal Risk Fusion:** Replace static weights in [`forensics/config.py`](forensics/config.py) (`35/25/25/15`) with Logistic Regression or Random Forest calibration + SHAP feature attributions benchmarked against naive averaging (`P2` future work).
+2. **Open-Set Anomaly Scoring on Frozen Foundation Embeddings:** Integrate frozen **DINOv2-small** or **CLIP** embeddings with Mahalanobis distance / One-Class SVM scoring on bona fide samples to improve unseen-attack detection (`P3` + `P5`).
+3. **Copy-Move & Frequency-Domain Recapture Modules:** Implement SIFT + DBSCAN copy-move clustering (`P2`), one-class character morphology SVMs, and DFT/DCT moiré spectrum checks for screen-replay detection (`P5`).
+4. **Cross-Field Semantic Consistency Graph:** Expand beyond MRZ/QR/OCR matching to verify age-vs.-DOB plausibility, issue/expiry chronology, and country/template identifier formats (`P1` open gap).
+5. **ISO/IEC 30107-3 Benchmark Suite:** Execute document-stratified evaluations on public mock benchmarks (MIDV-2020, DLC2021, SIDTD) with held-out attack families and report APCER, BPCER, and EER.
+6. **Privacy-Preserving Patch Training & Model Packaging:** Explore FakeIDet-style anonymized patch training and bundle missing optional weights (`face_recognition_sface_2021dec.onnx`, `trufor.pth`) via reproducible download scripts.
 
 [Back to Contents](#top)
 
