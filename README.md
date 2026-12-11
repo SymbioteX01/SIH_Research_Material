@@ -694,7 +694,15 @@ npm run dev
 > [!NOTE]
 > The root [`forensics/`](forensics/) v4.0 modules additionally import `pypdfium2` and `pypdf` for PDF rendering (`validation.py`), which are not listed in the v2.0 `backend/requirements.txt`. Install `pypdfium2` and `pypdf` if running the v4.0 root engine directly.
 
-<!-- API_REF -->
+### 20.2 Backend REST API Endpoints (`backend/main.py`)
+
+| Method | Endpoint | Purpose | Output Highlights |
+|---|---|---|---|
+| `GET` | `/` | Health check & capability discovery | Engine status, active OCR/MRZ/QR/ELA/Report capabilities |
+| `POST` | `/forensics/analyze` | Multi-modal document screening (`multipart/form-data` `file`) | `tampering_score`, `composite_risk_score`, `risk_level`, `final_decision`, `evidence_sha256`, `heatmap_url`, `suspicious_regions`, `reasons`, `ocr`, `mrz`, `barcode` |
+| `POST` | `/forensics/report/generate` | Generate cybercrime incident dossier | `case_id`, JSON dossier payload, downloadable PDF & JSON URLs |
+| `GET` | `/forensics/report/pdf/{report_id}` | Download ReportLab vector PDF case report | `application/pdf` attachment |
+| `GET` | `/forensics/report/json/{report_id}` | Download structured JSON evidence dossier | `application/json` attachment |
 
 <!-- MISSING_ASSETS -->
 
