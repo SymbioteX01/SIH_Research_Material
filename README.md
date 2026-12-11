@@ -339,7 +339,29 @@ Synthesizing across [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf)
 
 ---
 
-<!-- SECTION_12_DATASETS_LIT -->
+## 12. Public Benchmark Datasets in Literature
+
+Per Table III of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (p. 19) and Section 7 of [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) (p. 7), **no large-scale public dataset of real, diverse government-issued documents exists** due to GDPR and identity-privacy restrictions. The field relies on mock-ups, synthetic generators, or anonymized patches:
+
+| Dataset | Document / Modality | Real vs. Mock / Synthetic | Attack Types Covered | Reported Scale |
+|---|---|---|---|---|
+| **MIDV Family** (`MIDV-500`, `2020`, `Holo`) | 50+ ID / passport types (multi-script) | Laminated paper mock-ups | Print copies, pseudo-holograms | ~1.9K docs, 76K images/clips (`MIDV-2020`: 1K clips, 2K scans, 1K photos) |
+| **DLC2021** | 10 European ID & passport types | Laminated mock-ups (from MIDV-2020) | Unlaminated print (color/gray), screen recapture | 1,424 video clips (290 bona fide, 1,134 attack) |
+| **KID34K** | 2 South Korean card types | Custom physical plastic cards | Print (7.2K), screen recapture (13.7K) | 34,662 images (13.7K bona fide) |
+| **SIDTD** | 10 European types (from MIDV-2020) | Digital mock-up templates | Digital composite (crop-replace, inpainting) | 1K bona fide templates / 68K clips; 1.2K attack templates / 7.2K clips |
+| **IDNet** | 20 types (10 U.S. states, 10 EU countries) | AI-generated synthetic templates | Composite, face morph, portrait swap, text replace, mixed | 837,060 images (119.5K bona fide + 717K attack) |
+| **Syn-IDPASS** | 3 European passport types (ICAO-9303) | Synthetic digital templates | Print (3K), screen recapture (3K) | 9,000 images |
+| **RSCID** | Student ID cards (BID recaptured) | Real student cards (non-ICAO) + plastic | Print, screen, plastic substrate | 132 genuine + recaptures (1,104 total per roadmap summary) |
+| **FantasyID** | Multiple IDs + resident permit | Synthetic digital templates + real faces | Print, capture, digital face-swap & text inpainting | 1,086 bona fide/synthetic images |
+| **FakeIDet / FakeIDet2** | Spanish ID cards | **Real document patches** (anonymized) | Print (laminated), screen, composite | FakeIDet: 48,400 patches (30 docs); FakeIDet2: >900K patches (2,000 IDs) |
+| **Face-PAD Benchmarks (`P3`)** | Webcam/mobile facial videos | Real human subjects | Print, video replay, 3D mask | Replay-Attack (1,300), Rose-Youtu (3,350), OULU-NPU (4,950), SiW (4,478) |
+
+> [!NOTE]
+> None of the external benchmark datasets above are redistributed inside this repository; only local test fixtures (`data/`, `faces/`, `tampered_test.jpg`, `test_doc.jpg`) are stored here.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_13_LIMITATIONS -->
 
