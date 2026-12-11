@@ -849,7 +849,12 @@ Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detect
 - **Problem Context:** Smart India Hackathon 2026 (`SIH26188`) and the Ministry of Home Affairs (MHA), Government of India problem framing.
 - **Open-Source Libraries & Models Used in Code:** FastAPI, Uvicorn, Pydantic, OpenCV (`YuNet` ONNX), `rapidocr-onnxruntime`, `zxing-cpp`, `mrz`, `ReportLab`, `pypdfium2`, `pypdf`, MediaPipe FaceLandmarker WASM, React 19, TypeScript, Vite, Tailwind CSS, and `lucide-react`.
 
-<!-- CONTRIB_GUIDE -->
+### 24.3 Documentation & Contribution Guidelines
+
+1. **Preserve Research Artifacts:** Do not overwrite, truncate, or modify primary PDFs or planning snapshots when updating documentation.
+2. **Separate Fact from Plan:** Clearly distinguish peer-reviewed results, planning hypotheses, and implemented code behavior whenever adding new findings.
+3. **Never Commit Real PII:** Use synthetic test templates (e.g., *Republic of Cyberia* / *State of Pacifica*) or approved public mock benchmarks (`MIDV-2020`, `DLC2021`, `SIDTD`) rather than real citizens' identity documents.
+4. **Keep Inventory & Links Synchronized:** When adding new papers, models, or backend modules, update Sections [16](#16-implemented-forensic-engine-and-web-application), [19](#19-repository-structure-and-navigation-index), and [20.3](#203-missing-placeholder-and-unbundled-assets).
 
 <!-- MAINT_LINEAGE -->
 
