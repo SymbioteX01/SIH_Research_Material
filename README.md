@@ -104,7 +104,28 @@ Per [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%2
 
 ---
 
-<!-- SECTION_4_OBJECTIVES -->
+## 4. Research Objectives and Hypotheses
+
+Across [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf), [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md), and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md), the research agenda is anchored around two complementary formulations:
+
+### Primary Research Problem Statement (Architecture Spec)
+> *"How do we screen an identity document + face pair for authenticity in a way that (a) still works against forgery/spoof types the system was never trained on, and (b) tells a human officer exactly why—using evidence a court or supervisor could actually inspect—rather than a bare probability score?"*
+
+### Core Experimental Objective (Gap Report)
+> *"Can an existing AI-based identity-document forgery detector be made more robust to previously unseen manipulations and real-world capture/domain changes?"*
+
+### Working Hypotheses ([`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf), Page 4)
+- **Hypothesis H1 (Generalization Failure):** A strong detector trained on closed, known attack species will lose measurable performance when evaluated on unseen manipulation types, unseen document templates, or shifted capture conditions (camera sensor, lighting, compression, screen/print recapture).
+- **Hypothesis H2 (Evidence-Driven Resilience):** Incorporating generalizable forensic signals—specifically one-class/open-set anomaly scoring, multi-scale forensic micro-artifact checks, cross-field consistency rules, and multi-modal evidence fusion—reduces cross-domain degradation while producing inspectable explanations.
+
+### Concrete Engineering Objectives
+1. **Local, Offline-Capable Screening:** Run OCR, checksum validation, barcode decoding, ELA tampering detection, and biometric verification locally without paid cloud APIs.
+2. **Multi-Modal Signal Integration:** Fuse document pixel forensics, structured identifier checksums (ICAO 9303 MRZ, UIDAI Verhoeff, QR/PDF417), face similarity, and liveness.
+3. **Audit-Grade Explainability:** Surface localized visual overlays, per-module reason cards, SHA-256 chain-of-custody hashes, and exportable PDF/JSON incident dossiers.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_5_QUESTIONS -->
 
