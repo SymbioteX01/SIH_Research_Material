@@ -803,6 +803,19 @@ To maintain strict factual accuracy, the following referenced materials are **no
 
 ---
 
-<!-- SECTION_23_ETHICS_FUTURE -->
+## 23. Assumptions, Ethics, and Future Research Directions
+
+### 23.1 Research Assumptions, Privacy Boundaries, and Evaluation Caveats
+
+- **Decision-Support Only:** Both [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) and [`forensics/reporting_engine.py`](forensics/reporting_engine.py) enforce human-in-the-loop review (`SUSPICIOUS` / `HIGH RISK` escalation) rather than autonomous legal accusations.
+- **Privacy-by-Design Caveat:** While the architecture plan recommends short-lived in-memory image processing and strict data minimization, the repository itself currently contains runtime fixture files ([`data/users.json`](data/users.json), [`data/verifications.json`](data/verifications.json), [`faces/`](faces/)) plus seeded demo credentials (`user@sentinel.ai`, `bank@sentinel.ai`) in [`forensics/auth_engine.py`](forensics/auth_engine.py). Formal GDPR or DPDP Act compliance is explicitly *not* claimed.
+- **Synthetic & Demo Evaluation Limits:** Existing E2E test suites ([`test_pipeline.py`](identity-screening-app-completed/identity-screening-app/backend/test_pipeline.py), [`test_e2e.py`](identity-screening-app-completed/identity-screening-app/backend/test_e2e.py)) validate functional correctness on synthetic OpenCV-generated passport and driver-license images rather than measuring field-wide APCER/BPCER/EER.
+- **OCR Cascade Sensitivity:** Downstream MRZ, Verhoeff, and barcode cross-matching depend on OCR legibility; severely blurred or skewed inputs are intentionally intercepted by the Quality Gate (`RECAPTURE REQUIRED`) before scoring.
+
+<!-- FUTURE_DIRECTIONS -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_24_TEAM_MAINTENANCE -->
