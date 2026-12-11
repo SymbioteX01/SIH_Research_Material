@@ -127,7 +127,19 @@ Across [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf), [`SIH26188_Rese
 
 ---
 
-<!-- SECTION_5_QUESTIONS -->
+## 5. Research Questions
+
+The literature synthesis and architectural design documents investigate five specific research questions:
+
+1. **RQ1 — Open-Set Attack Generalization:** Can one-class/anomaly-detection framing—proven in face PAD (Baweja et al., 2020) to generalize better to unseen spoofs—be transferred effectively to identity-document screening using lightweight statistical distance models over frozen foundation embeddings and forensic features?
+2. **RQ2 — Bridging Separate Modalities:** Why do document-forgery systems and face anti-spoofing pipelines rarely share reasoning, and how can document authenticity, live selfie presentation checks, 1:1 biometric matching, and cross-field consistency be unified into a single risk assessment?
+3. **RQ3 — Learned vs. Naive Risk Fusion:** How does calibrated/learned risk aggregation compare against the naive score-averaging limitation explicitly acknowledged in deployed systems such as Dai et al. (2025)?
+4. **RQ4 — Forensically-Aware Explainability (XAI):** Beyond generic saliency maps or a single opaque percentage, what combination of region localization (ELA heatmaps, bounding boxes), mathematical checksum breakdowns, and natural-language reason cards makes automated screening actionable for human compliance officers?
+5. **RQ5 — Privacy-Constrained Evaluation:** Given GDPR and national privacy constraints that restrict public release of real government IDs, how can a student team rigorously evaluate robustness using mock-up benchmarks, synthetic tampering, and strictly separated unseen-attack test splits without exaggerating real-world claims?
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_6_SCOPE -->
 
