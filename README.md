@@ -775,7 +775,29 @@ To maintain strict factual accuracy, the following referenced materials are **no
 | **Synthetic Utility Gap** | Disconnect where high visual realism (low FID) of synthetic/GAN documents fails to yield effective real-world forgery detection (`P5`) |
 | **Forensically-Aware XAI** | Explainability that attributes decisions to specific physical/digital artifacts and field contradictions rather than opaque probabilities (`P5`) |
 
-<!-- ABBREVIATIONS_TABLE -->
+### 22.2 Abbreviations Reference
+
+| Acronym | Meaning |
+|---|---|
+| **ACER** | Average Classification Error Rate (`(APCER + BPCER) / 2`) |
+| **APCER** | Attack Presentation Classification Error Rate |
+| **BPCER** | Bona Fide Presentation Classification Error Rate |
+| **EAR** | Eye Aspect Ratio (blink-detection metric in `liveness_engine.py`) |
+| **EER** | Equal Error Rate (operating point where FAR equals FRR) |
+| **ELA** | Error Level Analysis |
+| **fPAD** | Face Presentation Attack Detection |
+| **ICAO** | International Civil Aviation Organization (Doc 9303 MRZ standard) |
+| **MHA** | Ministry of Home Affairs, Government of India |
+| **MRZ** | Machine Readable Zone |
+| **OCR** | Optical Character Recognition |
+| **ONNX** | Open Neural Network Exchange |
+| **PAD** | Presentation Attack Detection |
+| **PRISMA** | Preferred Reporting Items for Systematic Reviews and Meta-Analyses |
+| **SIH** | Smart India Hackathon |
+| **SLR** | Systematic Literature Review |
+| **UIDAI** | Unique Identification Authority of India |
+| **WASM** | WebAssembly (MediaPipe browser vision runtime) |
+| **XAI** | Explainable Artificial Intelligence |
 
 [Back to Contents](#top)
 
