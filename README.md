@@ -269,7 +269,15 @@ In addition to the three academic PDFs stored directly in the repository, the pl
    - **Improving PAD for ID Cards (2023)** (`arXiv:2301.09542`): Two-stage MobileNetV2 baseline for remote ID verification.
    - **Guilloche Pattern Authentication (2022)** (`arXiv:2206.10989`) and **Open Set Face Anti-Spoofing (2021)** (`MM '21`).
 
-<!-- LIT_MATRIX -->
+### 8.5 Comparative Research Matrix
+
+| Source | Year | Doc Forgery | OCR / MRZ | Face Liveness | Multimodal Fusion | Explainability | Dataset Base | Key Limitation |
+|---|---|---|---|---|---|---|---|---|
+| **Zhang et al. (`P1`)** | 2025 | Reviews | No | Reviews | Notes gap | No | N/A (43-paper SLR) | Second-hand review; separates biometric vs. document tracks |
+| **Dai et al. (`P2`)** | 2025 | **Core** (copy-move, char SVM) | **Yes** | No | Naive average | **Forgery proof image** | 104 real EU docs + 348 sim. forgeries | No real forged docs; naive fusion; no liveness layer |
+| **Baweja et al. (`P3`)** | 2020 | No | No | **Core** (one-class fPAD) | No | No | 4 public face-PAD sets | Face videos only; not tested on ID documents |
+| **Tian et al. (`P4`)** | 2020 | No | No | **Core** (DOLP hardware) | No | No | Private `Face-DOLP` (size omitted) | Polarization camera unavailable on phones |
+| **Ruiz et al. (`P5`)** | 2025 | **Core** (PRISMA SLR) | Mentions | No (doc PAD) | Reviews multi-stage | Calls for pixel XAI | Reviews 9 doc datasets | Documents Reality Gap & Synthetic Utility Gap |
 
 [Back to Contents](#top)
 
