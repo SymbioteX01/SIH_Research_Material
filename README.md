@@ -40,7 +40,25 @@
 
 ---
 
-<!-- SECTION_1_INTRO -->
+## 1. Project Introduction
+
+**SIH_Research_Material** is the centralized research, architectural planning, and prototype-implementation repository for Smart India Hackathon 2026 problem statement **SIH26188** (*AI-Based Fake Identity & Document Screening System*), developed under the **TrustLens** / **Multi-Modal Forensic Identity Screening** initiative.
+
+Rather than serving as a single-purpose code drop, this repository preserves the complete lifecycle of an evidence-driven student engineering project across four distinct artifact categories:
+
+| Artifact Category | What It Represents | Repository Locations |
+|---|---|---|
+| **Primary Academic Papers** | Peer-reviewed and preprint research papers in document presentation attack detection (PAD) and face anti-spoofing (fPAD) | [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf), [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf), [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf) |
+| **Planning & Literature Syntheses** | Working research roadmaps, gap reports, and architectural specifications (planning drafts, not empirical experimental results) | [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md), [`SIH26188_Research_Roadmap.pdf`](SIH26188_Research_Roadmap.pdf), [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md), [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) |
+| **Full-Stack Prototype (v2.0)** | Self-contained React 19 + TypeScript + Vite frontend and FastAPI backend with ELA, RapidOCR, ICAO MRZ, zxing-cpp QR/barcode, and ReportLab PDF/JSON reporting | [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) |
+| **Expanded Forensic Engine (v4.0)** | Root-level Python forensic modules adding YuNet/SFace biometric face matching, active 3D liveness, Aadhaar Verhoeff/QR validation, source-aware quality gating, and multi-tenant auth | [`forensics/`](forensics/), [`models/`](models/), [`public/`](public/), [`data/`](data/), [`faces/`](faces/) |
+
+> [!IMPORTANT]
+> Throughout this documentation, **primary research findings**, **LLM-assisted planning drafts**, and **actually implemented software modules** are explicitly separated so readers can verify exactly what is proven in literature, what is proposed as future architecture, and what is running in code today.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_2_OVERVIEW -->
 
