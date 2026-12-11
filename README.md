@@ -399,7 +399,25 @@ Four planning documents in the repository root capture the progression from raw 
 
 ---
 
-<!-- SECTION_15_ARCH_VS_IMPL -->
+## 15. Planned Architecture vs. Implemented Codebase
+
+A critical distinction in this repository is the difference between the **planned TrustLens research architecture** (in [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) and [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md)) and the **currently implemented software modules** in [`forensics/`](forensics/) and [`identity-screening-app-completed/`](identity-screening-app-completed/identity-screening-app/).
+
+| Capability Layer | Planned in TrustLens Architecture Docs | Implemented in Current Repository Code |
+|---|---|---|
+| **Document Forensics** | SIFT + DBSCAN copy-move, one-class character SVM, DFT frequency-domain recapture | **JPEG Error Level Analysis (ELA)** + 32x32 local texture std-dev & Sobel edge variance (`analyzer.py`); optional `models/trufor.pth` hook |
+| **Open-Set Anomaly Scorer** | Frozen DINOv2-small / CLIP embeddings + Mahalanobis distance / One-Class SVM | Not yet implemented; uses deterministic multi-modal heuristics & thresholds in `config.py` |
+| **OCR Engine** | EasyOCR primary + Tesseract fallback + MobileNetV2 doc classifier | **RapidOCR (`rapidocr-onnxruntime`)** local ONNX CPU inference + `pypdfium2`/`pypdf` PDF vector extraction |
+| **Identifier Validation** | ICAO 9303 MRZ checksums + QR/barcode decode | **ICAO 9303 TD1/TD2/TD3 MRZ** + **UIDAI Aadhaar 12-digit Verhoeff checksum** + **PAN validation** + **`zxing-cpp` Aadhaar XML QR / PDF417** |
+| **Face Matching** | RetinaFace + ArcFace (`insightface`) | **OpenCV YuNet (`face_detection_yunet_2023mar.onnx`)** + **SFace 128-D** cosine similarity (`face_engine.py`, Haar fallback) |
+| **Liveness Verification** | Passive texture CNN + active blink/head-turn challenge | **Dual-cue EAR blink detection + 3D head-pose yaw** (`liveness_engine.py`) + browser **MediaPipe FaceLandmarker WASM** (`public/`) |
+| **Risk Fusion** | Logistic Regression / Random Forest + SHAP | **Calibrated weighted composite risk** (`RISK_CONFIG`: 35% doc, 25% checksums, 25% face, 15% liveness) + override rules (`risk_engine.py`) |
+| **Storage & Auth** | PostgreSQL / SQLite relational schema + audit log | File-backed JSON stores ([`data/users.json`](data/users.json), [`data/verifications.json`](data/verifications.json)) + PBKDF2-SHA256 auth (`auth_engine.py`) |
+| **Reporting & Escalation** | Exportable PDF verification summary | **ReportLab vector PDF + SHA-256 JSON dossiers** targeting `cybercrime.gov.in` / Helpline `1930` (`reporting_engine.py`) |
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_16_IMPLEMENTATION -->
 
