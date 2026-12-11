@@ -325,7 +325,19 @@ Synthesizing the presentation-attack taxonomy in [`Real_one_fake_Detection.pdf`]
 
 ---
 
-<!-- SECTION_11_FINDINGS -->
+## 11. Research Findings and Insights
+
+Synthesizing across [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf), [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf), [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf), [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf), and [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) yields five core research insights:
+
+1. **Siloed Research Communities:** Document forgery/PAD (`P2`, `P5`) and face anti-spoofing (`P3`, `P4`) operate as disconnected literatures. Even when systems mention both (as in `P2`), biometric liveness is omitted or treated as an uncoupled score.
+2. **One-Class Anomaly Framing Improves Unseen-Attack Resilience:** `P3` (Baweja et al.) demonstrates ~6% ACER improvements over prior one-class baselines (`OC-GMM` / `OC-CNN`) when modeling only bona fide distributions—supporting anomaly-based screening over closed-set binary classification when attack variants cannot all be enumerated.
+3. **Foundation Models Outperform Scratch CNNs Under Domain Shift:** `P5` (Ruiz et al.) documents a clear shift toward frozen/adapted foundation models (DINOv2, CLIP) and patch-based privacy-preserving methods (`FakeIDet`), which generalize better across unseen document templates than task-specific CNNs trained from scratch.
+4. **Naive Fusion Masks Critical Single-Modality Flags:** Averaging heterogeneous confidence scores allows a high score in one clean channel (e.g., valid OCR confidence) to dilute a critical failure in another (e.g., failed MRZ or Verhoeff checksum). Escalation rules and learned fusion weights are necessary.
+5. **Forensically-Aware Explainability Is Essential for Trust:** Human officers and legal audit trails require *artifact attribution* (which pixels, which checksum digit, which QR field mismatched) rather than ungrounded heatmaps or percentages.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_12_DATASETS_LIT -->
 
