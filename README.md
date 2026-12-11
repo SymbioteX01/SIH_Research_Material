@@ -283,7 +283,26 @@ In addition to the three academic PDFs stored directly in the repository, the pl
 
 ---
 
-<!-- SECTION_9_ATTACK_TAXONOMY -->
+## 9. Attack Taxonomy and Threat Coverage
+
+Synthesizing the presentation-attack taxonomy in [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (Bona fide, Printed, Screen, Composite-Border, Simulated bona fide) with [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) (Part 4) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) (Part 10) yields the following threat matrix:
+
+| Attack Vector | Literature Coverage | Implemented Code Coverage (`forensics/` + App) | Remaining Vulnerability |
+|---|---|---|---|
+| **Copy-Move / Photo Splicing** | Dai et al. (`P2`: SIFT+DBSCAN, 92%); Ruiz et al. (`P5`) | **ELA + local texture/Sobel anomaly regions** (`analyzer.py`, `visualizer.py`) | High-skill edits recompressed uniformly may attenuate ELA residuals |
+| **Character Imitation / Text Tampering** | Dai et al. (`P2`: One-class SVM, 89.04%) | **ELA text-region spikes + OCR/checksum mismatch** | No standalone per-character morphology SVM yet |
+| **MRZ / Identifier Tampering** | Dai et al. (`P2`: 98.41% MRZ read) | **ICAO 9303 `[7,3,1]` checksums (TD1/TD2/TD3) + UIDAI Verhoeff** | Non-MRZ/non-Aadhaar templates without barcodes fall back to ELA + OCR |
+| **QR / Barcode Payload Spoofing** | Mentioned in architecture specs | **`zxing-cpp` decode + OCR cross-match** (Aadhaar XML, PDF417, QR) | Absence (`NOT_FOUND`) cannot penalize non-barcode IDs |
+| **Printed Copy / Photocopy** | Ruiz et al. (`P5`: DLC2021, KID34K) | Quality gate + ELA + source classification (`document_source.py`) | High-DPI physical reprints remain challenging without DFT/moiré branch |
+| **Screen Replay / Recapture** | Ruiz et al. (`P5`: named hardest field-wide attack) | Source-aware screenshot/white-flatness heuristics | High-PPI display moiré suppression; planned DFT detector not yet built |
+| **Stolen Genuine ID (Wrong Holder)** | Standard 1:1 biometric verification | **YuNet + SFace 128-D cosine similarity** (`face_engine.py`) | Requires bundled SFace ONNX weights at runtime |
+| **Selfie Presentation Attack (Print/Screen)** | Baweja et al. (`P3`: 20.7–31.6% ACER); Tian et al. (`P4`) | **Active EAR blink + head-pose yaw** (`liveness_engine.py`) + MediaPipe WASM | Static deepfakes/3D masks remain out of scope for MVP |
+| **Cross-Field Inconsistency** | Identified as unaddressed gap in Zhang et al. (`P1`) | Partial (QR/barcode vs. OCR cross-match; MRZ/Aadhaar checksums) | Full semantic rule graph (DOB vs. estimated age, issue vs. expiry) planned |
+| **AI-Generated Synthetic / Morphed IDs** | Ruiz et al. (`P5`: IDNet, FantasyID) | Not specifically targeted | Flagged as open research frontier |
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_10_RELATED_WORK -->
 
