@@ -758,7 +758,28 @@ To maintain strict factual accuracy, the following referenced materials are **no
 
 ---
 
-<!-- SECTION_22_GLOSSARY_ABBR -->
+## 22. Glossary and Abbreviations
+
+### 22.1 Domain Glossary
+
+| Term | Definition |
+|---|---|
+| **Bona Fide Presentation** | A genuine, unaltered identity document or live human face presented normally to a capture sensor |
+| **Presentation Attack (PA)** | A physical or digital spoof (printout, screen replay, mask, composite/forged ID) intended to subvert verification |
+| **Error Level Analysis (ELA)** | Forensic image method that recompresses an image at a fixed JPEG quality (90 in `analyzer.py`) and inspects residual pixel error differences to highlight spliced or edited regions |
+| **Copy-Move Forgery** | Cloning pixels from one region of a document onto another (e.g., duplicating digits or masking text) |
+| **Machine Readable Zone (MRZ)** | Standardized OCR-readable lines on passports/IDs (TD1, TD2, TD3) protected by ICAO Doc 9303 modulo-10 check digits |
+| **Verhoeff Checksum** | Error-detecting dihedral ($D_5$) checksum algorithm used by UIDAI on 12-digit Aadhaar numbers to catch single-digit and transposition errors |
+| **Degree of Linear Polarization (DOLP)** | Polarization imaging metric computed from Stokes parameters ($I, Q, U$) used in hardware-assisted face anti-spoofing (`P4`) |
+| **Reality Gap** | Performance divide between models trained on large private industry datasets vs. limited public mock-up benchmarks (`P5`) |
+| **Synthetic Utility Gap** | Disconnect where high visual realism (low FID) of synthetic/GAN documents fails to yield effective real-world forgery detection (`P5`) |
+| **Forensically-Aware XAI** | Explainability that attributes decisions to specific physical/digital artifacts and field contradictions rather than opaque probabilities (`P5`) |
+
+<!-- ABBREVIATIONS_TABLE -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_23_ETHICS_FUTURE -->
 
