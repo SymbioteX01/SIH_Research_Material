@@ -363,7 +363,20 @@ Per Table III of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (p
 
 ---
 
-<!-- SECTION_13_LIMITATIONS -->
+## 13. Research Limitations and Open Gaps
+
+Across the literature corpus and the current prototype state, six structural gaps define the boundaries of this work:
+
+1. **The Reality Gap (`P5`):** Models validated on private industry corpora achieve far lower error rates than models tested on public mock-ups, limiting academic reproducibility.
+2. **The Synthetic Utility Gap (`P5`):** Optimizing synthetic generator realism (e.g., FID) does not guarantee downstream forensic transfer; detectors can overfit to synthetic generation noise instead of real tampering artifacts.
+3. **Unseen-Attack & Cross-Domain Generalization (`P1`, `P3`, `P5`):** Changing camera sensors, lighting, JPEG compression, or document layouts remains the most frequently cited failure mode (33–47% of visual-anomaly studies in `P1`).
+4. **Screen-Replay & High-PPI Recapture Detection (`P5`):** Explicitly identified as the most persistently difficult presentation attack as high-resolution displays suppress classical moiré patterns.
+5. **Absence of Public Unseen-Attack Evaluation on Implemented Engine:** While [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) design rigorous ISO/IEC 30107-3 held-out splits, **no quantitative APCER/BPCER/EER benchmark table has been executed or recorded in the repository yet**.
+6. **Hardware & Biometric Spoof Constraints:** Deepfake video injection, 3D silicone masks, and physical substrate spectroscopy (e.g., `P4` polarization sensors) cannot be solved reliably using standard RGB webcam captures alone.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_14_ROADMAP -->
 
