@@ -843,7 +843,11 @@ Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detect
 | **M5** | Frontend Dashboard & Explainability UI | React 19, TypeScript, Tailwind CSS, Vite |
 | **M6** | Synthetic Data, QA, Integration & Demo | E2E test suites, mock templates, reporting validation |
 
-<!-- ACK_CREDITS -->
+### 24.2 Acknowledgements and Open-Source Credits
+
+- **Academic & Research Communities:** Authors of the primary papers included and cited in this repository—Ruiz, Tapia, Soto, & Busch (2025); Baweja, Oza, Perera, & Patel (2020); Tian, Zhang, Wang, & Sun (2020); Dai, Alonso, & Gutiérrez-Meana (2025, EU IMPULSE); and Zhang, Gill, Liu, & Anwar (2025).
+- **Problem Context:** Smart India Hackathon 2026 (`SIH26188`) and the Ministry of Home Affairs (MHA), Government of India problem framing.
+- **Open-Source Libraries & Models Used in Code:** FastAPI, Uvicorn, Pydantic, OpenCV (`YuNet` ONNX), `rapidocr-onnxruntime`, `zxing-cpp`, `mrz`, `ReportLab`, `pypdfium2`, `pypdf`, MediaPipe FaceLandmarker WASM, React 19, TypeScript, Vite, Tailwind CSS, and `lucide-react`.
 
 <!-- CONTRIB_GUIDE -->
 
