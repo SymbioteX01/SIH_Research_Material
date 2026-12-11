@@ -742,7 +742,17 @@ To maintain strict factual accuracy, the following referenced materials are **no
 - **ISO/IEC 30107-3** (*Information Technology — Biometric Presentation Attack Detection — Part 3: Testing and Reporting*).
 - **UIDAI Verhoeff Checksum** (12-digit Aadhaar validation dihedral algorithm).
 
-<!-- CITATION_LINKS -->
+### Direct Source Access Links
+
+| Resource | Local Repository Path | External Canonical Link |
+|---|---|---|
+| Ruiz et al. (2025) SLR | [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) | https://arxiv.org/abs/2511.06056 |
+| Baweja et al. (2020) fPAD | [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf) | https://arxiv.org/abs/2007.05856 |
+| Baweja et al. Reference Code | — | https://github.com/yashasvi97/IJCB2020_anomaly |
+| Tian et al. (2020) Polarization | [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf) | https://arxiv.org/abs/2003.08024 |
+| Zhang et al. (2025) SLR | Synthesized in [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) | https://arxiv.org/abs/2501.09239 |
+| FakeIDet2 / EdgeDoc / MIDV / IDNet | Linked in [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) (pp. 8–9) | https://arxiv.org/abs/2508.11716 |
+| Indian Cyber Crime Portal | Referenced in [`reporting_engine.py`](forensics/reporting_engine.py) | https://www.cybercrime.gov.in/ |
 
 [Back to Contents](#top)
 
