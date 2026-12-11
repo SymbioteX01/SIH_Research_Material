@@ -638,7 +638,23 @@ SIH_Research_Material/
         └── src/                                                            # React 19 + TS frontend (pages, components, types)
 ```
 
-<!-- REPO_NAV_INDEX -->
+### 19.2 Document & Module Navigation Index
+
+| Path | Kind | Size / Count | Primary Purpose |
+|---|---|---|---|
+| [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) | Primary Paper (PDF) | 22 pp. (3.72 MB) | Ruiz et al. (2025) PRISMA SLR on ID Card PAD |
+| [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf) | Primary Paper (PDF) | 9 pp. (10.46 MB) | Baweja et al. (2020) one-class fPAD paper |
+| [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf) | Primary Paper (PDF) | 7 pp. (1.26 MB) | Tian et al. (2020) DOLP polarization anti-spoofing |
+| [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) | Gap Report (PDF) | 10 pp. (44.9 KB) | 10-paper gap matrix & generalization hypotheses |
+| [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) | Roadmap (Markdown) | 668 lines (72.4 KB) | 24-part paper analysis, pipeline & build roadmap |
+| [`SIH26188_Research_Roadmap.pdf`](SIH26188_Research_Roadmap.pdf) | Roadmap (PDF) | 31 pp. (158.3 KB) | Paginated PDF export of the Markdown roadmap |
+| [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) | Architecture Spec (MD) | 740 lines (58.6 KB) | 30-part TrustLens strategy, threat model & API spec |
+| [`ML ForgeryDetection`](ML%20ForgeryDetection) | Placeholder | 2 bytes (`CRLF`) | Empty upload stub (likely intended for Dai et al. PDF) |
+| [`forensics/`](forensics/) | Python Package | 15 files | v4.0 forensic, biometric, liveness, risk & auth engine |
+| [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) | Full-Stack App | 66 files | React 19 + FastAPI v2.0 document screening platform |
+| [`data/`](data/) | JSON Store | 2 files (`users.json`, `verifications.json`) | Runtime test accounts & 14 verification case records |
+| [`faces/`](faces/) | Image Crops | 98 JPGs | Extracted document (`65`) & selfie (`33`) face crops |
+| [`models/`](models/) & [`public/`](public/) | Model & WASM Assets | 9 files | YuNet ONNX (`232.6 KB`), MediaPipe task & WASM binaries |
 
 [Back to Contents](#top)
 
