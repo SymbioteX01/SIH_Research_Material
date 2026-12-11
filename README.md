@@ -419,7 +419,43 @@ A critical distinction in this repository is the difference between the **planne
 
 ---
 
-<!-- SECTION_16_IMPLEMENTATION -->
+## 16. Implemented Forensic Engine and Web Application
+
+The repository hosts two code generations: a **v4.0 expanded forensic engine** in root [`forensics/`](forensics/) (15 Python files, ~4,386 lines added on Dec 3, 2026) and a **v2.0 full-stack web application** in [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/).
+
+### 16.1 Root Forensic Engine Modules (`forensics/`)
+
+| Module | Lines | Core Responsibility & Key Functions |
+|---|---|---|
+| [`forensics/__init__.py`](forensics/__init__.py) | 1 | Package initialization for forensic engine |
+| [`forensics/config.py`](forensics/config.py) | 66 | Centralized v4.0 thresholds: `QUALITY_GATE_CONFIG`, `FORENSIC_CONFIG`, `FACE_CONFIG`, `LIVENESS_CONFIG`, `RISK_CONFIG` |
+| [`forensics/validation.py`](forensics/validation.py) | 131 | Upload MIME/extension check (`.jpg`, `.jpeg`, `.png`, `.webp`, `.pdf` up to 30 MB) & `render_pdf_to_image()` via `pypdfium2` + `pypdf` |
+| [`forensics/document_source.py`](forensics/document_source.py) | 167 | `classify_document_source()`: distinguishes `PHYSICAL_CAPTURE`, `SCANNED_DOCUMENT`, `DIGITAL_PDF`, `DIGITAL_IMAGE`, `SCREENSHOT` via EXIF & noise-floor cues |
+| [`forensics/preprocessor.py`](forensics/preprocessor.py) | 263 | Source-aware `evaluate_image_quality_gate()`, `_detect_physical_camera_glare()`, and `preprocess_document_image()` |
+| [`forensics/analyzer.py`](forensics/analyzer.py) | 304 | `_compute_ela_map()` (JPEG quality 90), `_detect_local_texture_anomalies()` (32x32 blocks), `analyze_document_forensics()`, optional `models/trufor.pth` check |
+| [`forensics/visualizer.py`](forensics/visualizer.py) | 68 | `generate_forensic_heatmap()`: INFERNO colormap ELA overlay with `[ELA_ARTIFACT]` bounding boxes |
+| [`forensics/ocr_engine.py`](forensics/ocr_engine.py) | 728 | `get_ocr_engine()` (`RapidOCR`), `validate_verhoeff_checksum()`, `validate_aadhaar_document()`, `validate_pan_document()`, `_parse_identity_fields()` |
+| [`forensics/mrz_engine.py`](forensics/mrz_engine.py) | 396 | ICAO 9303 `_parse_td3_mrz()`, `_parse_td1_mrz()`, `_parse_td2_mrz()`, `calculate_icao_check_digit()` |
+| [`forensics/barcode_engine.py`](forensics/barcode_engine.py) | 337 | `parse_aadhaar_qr_payload()` (XML `PrintLetterBarcodeData`), `detect_and_verify_barcodes()` (`zxingcpp` + OpenCV fallback) |
+| [`forensics/face_engine.py`](forensics/face_engine.py) | 529 | `detect_faces_in_image()`, `extract_and_save_face_crop()`, `compare_face_features()` (YuNet + SFace 128-D), `process_face_verification()` |
+| [`forensics/liveness_engine.py`](forensics/liveness_engine.py) | 410 | `calculate_eye_aperture()` (dual-cue EAR), `calculate_head_pose_yaw()`, `process_liveness_frame()` |
+| [`forensics/risk_engine.py`](forensics/risk_engine.py) | 314 | `calculate_composite_risk()`: fuses Step 1–3 outputs into 4 decision tiers and XAI reason cards |
+| [`forensics/reporting_engine.py`](forensics/reporting_engine.py) | 423 | `compute_sha256()`, `mask_sensitive_id()`, `create_cybercrime_case_payload()`, `generate_pdf_case_report()` (ReportLab) |
+| [`forensics/auth_engine.py`](forensics/auth_engine.py) | 249 | PBKDF2-SHA256 user auth (`register_user()`, `login_user()`) and history persistence against `data/users.json` & `data/verifications.json` |
+
+<!-- IMPL_WEBAPP -->
+
+<!-- IMPL_RISK_XAI -->
+
+<!-- IMPL_OCR_MRZ_QR -->
+
+<!-- IMPL_BIOMETRICS -->
+
+<!-- IMPL_REPORTING -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_17_REPO_ARTIFACTS -->
 
