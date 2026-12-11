@@ -856,6 +856,13 @@ Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detect
 3. **Never Commit Real PII:** Use synthetic test templates (e.g., *Republic of Cyberia* / *State of Pacifica*) or approved public mock benchmarks (`MIDV-2020`, `DLC2021`, `SIDTD`) rather than real citizens' identity documents.
 4. **Keep Inventory & Links Synchronized:** When adding new papers, models, or backend modules, update Sections [16](#16-implemented-forensic-engine-and-web-application), [19](#19-repository-structure-and-navigation-index), and [20.3](#203-missing-placeholder-and-unbundled-assets).
 
-<!-- MAINT_LINEAGE -->
+### 24.4 Repository Maintenance & Commit Lineage
+
+| Milestone Window | Original Commits | Artifacts Added |
+|---|---|---|
+| **Nov 24, 2026** | `dab2734` | Runtime data fixtures ([`data/users.json`](data/users.json), [`data/verifications.json`](data/verifications.json)) and 98 face crops ([`faces/`](faces/)) |
+| **Dec 3–4, 2026** | `7244261` – `39a819b` | Root v4.0 [`forensics/`](forensics/) engine (15 files), v2.0 [`identity-screening-app-completed/`](identity-screening-app-completed/identity-screening-app/) (66 files), YuNet ONNX model, and MediaPipe WASM runtime |
+| **Dec 10, 2026** | `f316548` – `7252f2f` | Architecture spec, Claude/PDF roadmaps, ChatGPT gap report, 3 academic PDFs, and [`ML ForgeryDetection`](ML%20ForgeryDetection) stub |
+| **Dec 11, 2026** | Feature branch `docs/comprehensive-readme-documentation` | Incremental 50-commit documentation sprint building this repository `README.md` |
 
 [Back to Contents](#top)
