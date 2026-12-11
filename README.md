@@ -492,7 +492,16 @@ Defined in [`forensics/config.py`](forensics/config.py) and executed in [`forens
   - [`public/models/face_landmarker.task`](public/models/face_landmarker.task) (3.76 MB) — MediaPipe FaceLandmarker model bundle.
   - [`public/wasm/`](public/wasm/) — MediaPipe Vision WASM binaries (`vision_wasm_internal.js/.wasm`, `vision_wasm_module_internal.js/.wasm`, `vision_wasm_nosimd_internal.js/.wasm`) for client-side landmark inference.
 
-<!-- IMPL_REPORTING -->
+### 16.6 Cybercrime Case Reporting & Chain-of-Custody Dossiers
+
+Implemented in [`forensics/reporting_engine.py`](forensics/reporting_engine.py) (and [`backend/forensics/reporting_engine.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/reporting_engine.py)) and surfaced via [`CybercrimeReportModal.tsx`](identity-screening-app-completed/identity-screening-app/src/components/CybercrimeReportModal.tsx):
+
+- **Cryptographic Evidence Integrity:** Computes the **SHA-256 digest** (`compute_sha256()`) of the raw uploaded evidence bytes and masks national ID numbers (`mask_sensitive_id()` -> `XXXX-XXXX-1234` in v4.0).
+- **Dual Export Formats:** Generates a structured JSON dossier (`create_cybercrime_case_payload()`) and a formatted vector PDF report (`generate_pdf_case_report()` via ReportLab).
+- **Official Portal Reference:** Targets the **Indian National Cyber Crime Reporting Portal** (`https://www.cybercrime.gov.in/`, 24x7 Toll-Free Helpline **1930**) while explicitly stating that *no automated submission to police databases occurs*—dossiers are prepared strictly for authorized human review.
+- **Generated Sample Artifacts (`backend/static/reports/`):**
+  - [`report_CYBER-2026-E2E-999.pdf`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.pdf) & [`.json`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.json) — E2E test output on synthetic `driver_license_marcus.jpg` (`HIGH RISK`, composite `33.4/100`, tamper `83.1%`, 4 ELA anomalies, SHA-256 `05da83d7...`).
+  - [`test_report.pdf`](identity-screening-app-completed/identity-screening-app/backend/static/reports/test_report.pdf) — Pipeline unit-test output `CYBER-2026-TEST-001` (`test_passport_tampered.jpg`, `HIGH RISK`, composite `82.0/100`, MRZ TD3 `FAILED`).
 
 [Back to Contents](#top)
 
