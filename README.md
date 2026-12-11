@@ -13,6 +13,7 @@
 
 ## Table of Contents
 
+**Part I — Research Foundation & Literature**
 1. [Project Introduction](#1-project-introduction)
 2. [Research Overview](#2-research-overview)
 3. [Background and Problem Context](#3-background-and-problem-context)
@@ -20,19 +21,23 @@
 5. [Research Questions](#5-research-questions)
 6. [Research Scope and Non-Goals](#6-research-scope-and-non-goals)
 7. [Research and Experimental Methodology](#7-research-and-experimental-methodology)
-8. [Literature Review](#8-literature-review)
+8. [Literature Review](#8-literature-review) ([Ruiz 2025](#81-ruiz-tapia-soto--busch-2025--identity-card-pad-systematic-review-p5) · [Baweja 2020](#82-baweja-oza-perera--patel-2020--anomaly-based-unknown-face-pad-p3) · [Tian 2020](#83-tian-zhang-wang--sun-2020--polarization-cue-face-anti-spoofing-p4) · [Secondary](#84-secondary-literature-synthesized-in-project-planning-documents) · [Matrix](#85-comparative-research-matrix))
 9. [Attack Taxonomy and Threat Coverage](#9-attack-taxonomy-and-threat-coverage)
 10. [Related Work and Commercial Landscape](#10-related-work-and-commercial-landscape)
 11. [Research Findings and Insights](#11-research-findings-and-insights)
 12. [Public Benchmark Datasets in Literature](#12-public-benchmark-datasets-in-literature)
 13. [Research Limitations and Open Gaps](#13-research-limitations-and-open-gaps)
 14. [Research Roadmap and Planning Corpus](#14-research-roadmap-and-planning-corpus)
+
+**Part II — Architecture, Forensic Engine & Prototype**
 15. [Planned Architecture vs. Implemented Codebase](#15-planned-architecture-vs-implemented-codebase)
-16. [Implemented Forensic Engine and Web Application](#16-implemented-forensic-engine-and-web-application)
+16. [Implemented Forensic Engine and Web Application](#16-implemented-forensic-engine-and-web-application) ([v4.0 Modules](#161-root-forensic-engine-modules-forensics) · [Web App](#162-full-stack-web-application-identity-screening-app-completedidentity-screening-app) · [Risk & XAI](#163-risk-scoring-weights-thresholds-and-xai-output) · [OCR/MRZ/QR](#164-ocr-icao-9303-mrz-aadhaar-verhoeff-and-barcode-verification) · [Biometrics](#165-biometric-face-matching-active-liveness-and-bundled-models) · [Reporting](#166-cybercrime-case-reporting--chain-of-custody-dossiers))
 17. [Datasets, Models, and Duplicate Artifact Analysis](#17-datasets-models-and-duplicate-artifact-analysis)
 18. [Visual Evidence and Verification Workflow](#18-visual-evidence-and-verification-workflow)
 19. [Repository Structure and Navigation Index](#19-repository-structure-and-navigation-index)
 20. [Prototype Setup, API Reference, and Missing Assets](#20-prototype-setup-api-reference-and-missing-assets)
+
+**Part III — References, Glossary & Governance**
 21. [Technical References and Citations](#21-technical-references-and-citations)
 22. [Glossary and Abbreviations](#22-glossary-and-abbreviations)
 23. [Assumptions, Ethics, and Future Research Directions](#23-assumptions-ethics-and-future-research-directions)
