@@ -827,4 +827,26 @@ Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detect
 
 ---
 
-<!-- SECTION_24_TEAM_MAINTENANCE -->
+## 24. Team Structure, Acknowledgements, and Maintenance
+
+### 24.1 Repository Maintainer and Documented Team Role Structure
+
+- **Repository Owner & Git Author:** `Symbiote X` (`SymbioteX01`)
+- **Documented 6-Member Role Allocation:** Individual teammate names are not recorded in the repository; [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) (Part 16) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) (Part 14) specify a 6-role division for a 2nd-year engineering team:
+
+| Role ID | Focus Area (Architecture Spec) | Primary Technologies |
+|---|---|---|
+| **M1** | Document Forensics & Computer Vision | OpenCV, ELA / SIFT-DBSCAN, frequency analysis |
+| **M2** | Document Intelligence (OCR, MRZ, QR) | RapidOCR / EasyOCR, ICAO 9303, `zxing-cpp` |
+| **M3** | Biometrics & Liveness | YuNet / SFace / MediaPipe, EAR & head-pose liveness |
+| **M4** | Backend API, Anomaly Scoring & Risk Engine | FastAPI, Python, composite risk fusion |
+| **M5** | Frontend Dashboard & Explainability UI | React 19, TypeScript, Tailwind CSS, Vite |
+| **M6** | Synthetic Data, QA, Integration & Demo | E2E test suites, mock templates, reporting validation |
+
+<!-- ACK_CREDITS -->
+
+<!-- CONTRIB_GUIDE -->
+
+<!-- MAINT_LINEAGE -->
+
+[Back to Contents](#top)
