@@ -704,7 +704,16 @@ npm run dev
 | `GET` | `/forensics/report/pdf/{report_id}` | Download ReportLab vector PDF case report | `application/pdf` attachment |
 | `GET` | `/forensics/report/json/{report_id}` | Download structured JSON evidence dossier | `application/json` attachment |
 
-<!-- MISSING_ASSETS -->
+### 20.3 Missing, Placeholder, and Unbundled Assets
+
+To maintain strict factual accuracy, the following referenced materials are **not** physically present in the repository:
+
+1. **Empty Placeholder File — [`ML ForgeryDetection`](ML%20ForgeryDetection):** Contains only 2 bytes (`\r\n`). Based on the roadmap citations, this slot was likely intended for Dai et al. (2025), *"A Machine Learning Framework for Forgery Detection in Digital ID Documents"*.
+2. **Unbundled Literature PDFs:** Full PDFs for **Dai et al. (2025)** and **Zhang et al. (2025, `arXiv:2501.09239`)**, as well as the additional benchmark papers linked in [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) (`FakeIDet2`, `EdgeDoc`, `MIDV-2020`, `IDNet`), are not stored in the repo; only their roadmap/report syntheses are present.
+3. **Unbundled Optional Model Weights Referenced in Code:**
+   - `models/face_recognition_sface_2021dec.onnx` and `models/haarcascade_frontalface_default.xml` (referenced in [`forensics/face_engine.py`](forensics/face_engine.py) & [`forensics/liveness_engine.py`](forensics/liveness_engine.py); only `face_detection_yunet_2023mar.onnx` is committed under [`models/`](models/)).
+   - `models/trufor.pth` (optionally checked in [`forensics/analyzer.py`](forensics/analyzer.py#L9-L15); falls back gracefully to ELA + local texture analysis when absent).
+4. **Root `main.py` / `requirements.txt` for v4.0 Engine:** The expanded 15-module [`forensics/`](forensics/) package at root does not include a separate root FastAPI entrypoint or `requirements.txt`.
 
 [Back to Contents](#top)
 
