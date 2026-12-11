@@ -595,7 +595,54 @@ flowchart TD
 
 ---
 
-<!-- SECTION_19_STRUCTURE_INDEX -->
+## 19. Repository Structure and Navigation Index
+
+### 19.1 Directory Layout
+
+```text
+SIH_Research_Material/
+├── Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf  # Baweja et al. (2020)
+├── Chatgpt_Summarization.pdf                                               # 10-paper gap report
+├── Face Anti-Spoofing by Learning Polarization.pdf                         # Tian et al. (2020)
+├── ML ForgeryDetection                                                     # 2-byte empty placeholder
+├── Real_one_fake_Detection.pdf                                             # Ruiz et al. (2025) SLR
+├── SIH26188_Research_Roadmap(Claude AI).md                                 # 24-part roadmap (MD)
+├── SIH26188_Research_Roadmap.pdf                                           # 31-page PDF export
+├── TrustLens_SIH26188_Architecture (1).md                                  # 30-part architecture spec
+├── README.md                                                               # Comprehensive repo guide
+├── data/
+│   ├── users.json                                                          # 20 demo/test user records
+│   └── verifications.json                                                  # 14 verification case records
+├── faces/                                                                  # 65 doc_face_* + 33 selfie_face_* JPGs
+├── forensics/                                                              # v4.0 Python forensic engine (15 files)
+│   ├── __init__.py, config.py, validation.py, document_source.py
+│   ├── preprocessor.py, analyzer.py, visualizer.py
+│   ├── ocr_engine.py, mrz_engine.py, barcode_engine.py
+│   ├── face_engine.py, liveness_engine.py, risk_engine.py
+│   └── reporting_engine.py, auth_engine.py
+├── models/
+│   └── face_detection_yunet_2023mar.onnx                                   # YuNet face detector ONNX
+├── public/
+│   ├── favicon.svg, icons.svg
+│   ├── models/face_landmarker.task                                         # MediaPipe FaceLandmarker bundle
+│   └── wasm/                                                               # MediaPipe WASM binaries (6 files)
+└── identity-screening-app-completed/
+    └── identity-screening-app/                                             # v2.0 full-stack React + FastAPI app
+        ├── README.md, package.json, package-lock.json, package_zip.py
+        ├── tampered_test.jpg, test_doc.jpg
+        ├── backend/
+        │   ├── main.py, requirements.txt, test_pipeline.py, test_e2e.py
+        │   ├── forensics/                                                  # v2.0 9-module backend package
+        │   └── static/{heatmaps,reports}/                                  # Sample ELA heatmaps & PDF/JSON reports
+        ├── public/                                                         # App icons (favicon.svg, icons.svg)
+        └── src/                                                            # React 19 + TS frontend (pages, components, types)
+```
+
+<!-- REPO_NAV_INDEX -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_20_SETUP_API_MISSING -->
 
