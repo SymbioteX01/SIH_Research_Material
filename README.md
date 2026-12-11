@@ -378,7 +378,26 @@ Across the literature corpus and the current prototype state, six structural gap
 
 ---
 
-<!-- SECTION_14_ROADMAP -->
+## 14. Research Roadmap and Planning Corpus
+
+Four planning documents in the repository root capture the progression from raw literature review to system design:
+
+| File | Format / Size | Role in Repository | Key Contents |
+|---|---|---|---|
+| [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) | PDF, 10 pages (44.9 KB) | Early Research & Model-Gap Report | 10-paper review matrix, Hypotheses H1–H2, baseline-and-gap experimental pipeline, open-access paper URLs |
+| [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) | Markdown, 668 lines (72.4 KB) | 24-Part Research Analysis & Build Roadmap | Paper-by-paper critique (`P1`–`P5`), attack taxonomy, 9-module pipeline, LogReg/RF fusion plan, 20-case red-team matrix, 4-phase roadmap |
+| [`SIH26188_Research_Roadmap.pdf`](SIH26188_Research_Roadmap.pdf) | PDF, 31 pages (158.3 KB) | Formatted PDF export of the roadmap | Identical text content to `SIH26188_Research_Roadmap(Claude AI).md` exported with paginated table of contents |
+| [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) | Markdown, 740 lines (58.6 KB) | Master Architecture & Product Strategy | 30-part spec defining **TrustLens**, 8 Mermaid flowcharts, commercial novelty audit, 2-day MVP vs. 4-day prototype, fallback matrix, privacy/API/DB design |
+
+### Documented 4-Phase Execution Plan (Roadmap Part 18)
+1. **Phase 1 — Research & Baseline:** Complete literature synthesis and build OCR + MRZ + naive scoring baseline.
+2. **Phase 2 — Core AI Modules:** Implement document forensics, biometric face matching, and liveness verification.
+3. **Phase 3 — Innovation Layer:** Add learned risk fusion, cross-field consistency checks, and forensic explainability overlays.
+4. **Phase 4 — Integration & Adversarial Evaluation:** End-to-end dashboard, human review workflow, and held-out unseen-attack benchmarking.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_15_ARCH_VS_IMPL -->
 
