@@ -50,7 +50,7 @@ Rather than serving as a single-purpose code drop, this repository preserves the
 |---|---|---|
 | **Primary Academic Papers** | Peer-reviewed and preprint research papers in document presentation attack detection (PAD) and face anti-spoofing (fPAD) | [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf), [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf), [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf) |
 | **Planning & Literature Syntheses** | Working research roadmaps, gap reports, and architectural specifications (planning drafts, not empirical experimental results) | [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md), [`SIH26188_Research_Roadmap.pdf`](SIH26188_Research_Roadmap.pdf), [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md), [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) |
-| **Full-Stack Prototype (v2.0)** | Self-contained React 19 + TypeScript + Vite frontend and FastAPI backend with ELA, RapidOCR, ICAO MRZ, zxing-cpp QR/barcode, and ReportLab PDF/JSON reporting | [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) |
+| **Full-Stack Prototype (v2.0)** | Self-contained React 19 + TypeScript + Vite frontend and FastAPI backend with ELA, RapidOCR, ICAO MRZ, zxing-cpp QR/barcode, and ReportLab PDF/JSON reporting | [`identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) |
 | **Expanded Forensic Engine (v4.0)** | Root-level Python forensic modules adding YuNet/SFace biometric face matching, active 3D liveness, Aadhaar Verhoeff/QR validation, source-aware quality gating, and multi-tenant auth | [`forensics/`](forensics/), [`models/`](models/), [`public/`](public/), [`data/`](data/), [`faces/`](faces/) |
 
 > [!IMPORTANT]
@@ -500,7 +500,7 @@ Implemented in [`forensics/reporting_engine.py`](forensics/reporting_engine.py) 
 - **Dual Export Formats:** Generates a structured JSON dossier (`create_cybercrime_case_payload()`) and a formatted vector PDF report (`generate_pdf_case_report()` via ReportLab).
 - **Official Portal Reference:** Targets the **Indian National Cyber Crime Reporting Portal** (`https://www.cybercrime.gov.in/`, 24x7 Toll-Free Helpline **1930**) while explicitly stating that *no automated submission to police databases occurs*—dossiers are prepared strictly for authorized human review.
 - **Generated Sample Artifacts (`backend/static/reports/`):**
-  - [`report_CYBER-2026-E2E-999.pdf`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.pdf) & [`.json`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.json) — E2E test output on synthetic `driver_license_marcus.jpg` (`HIGH RISK`, composite `33.4/100`, tamper `83.1%`, 4 ELA anomalies, SHA-256 `05da83d7...`).
+  - [`report_CYBER-2026-E2E-999.pdf`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.pdf) & [`report_CYBER-2026-E2E-999.json`](identity-screening-app-completed/identity-screening-app/backend/static/reports/report_CYBER-2026-E2E-999.json) — E2E test output on synthetic `driver_license_marcus.jpg` (`HIGH RISK`, composite `33.4/100`, tamper `83.1%`, 4 ELA anomalies, SHA-256 `05da83d7...`).
   - [`test_report.pdf`](identity-screening-app-completed/identity-screening-app/backend/static/reports/test_report.pdf) — Pipeline unit-test output `CYBER-2026-TEST-001` (`test_passport_tampered.jpg`, `HIGH RISK`, composite `82.0/100`, MRZ TD3 `FAILED`).
 
 [Back to Contents](#top)
@@ -528,10 +528,10 @@ A full SHA-256 content audit across all **199 tracked files** identified **14 ex
 - **Repeated Document Face Crops (`faces/`):** Because test runs re-uploaded the same test documents repeatedly with UUID-suffixed filenames (`doc_face_<10-hex>.jpg`), **9 duplicate hash clusters** account for 60 of the 65 `doc_face_*.jpg` files (e.g., two clusters of `15` identical copies at `4,065 B` and `9,023 B`, one cluster of `10` copies at `20,816 B`, and smaller clusters of `7`, `5`, `3`, `3`, `2`, `2` copies). All `33` `selfie_face_*.jpg` files are unique.
 - **Repeated E2E Heatmap Artifacts (`backend/static/heatmaps/`):** `6` heatmap files (`heatmap_301d43c456.jpg`, `393023d36d.jpg`, `8b9583a45d.jpg`, `9a4d2afec6.jpg`, `ea9ff95a82.jpg`, `f77e1c7d5d.jpg`) share the exact same SHA-256 (`798,172 B`), produced by repeated runs on the same test document.
 - **Identical Shared Modules & Icons:**
-  - [`forensics/__init__.py`](forensics/__init__.py) == [`identity-screening-app/.../backend/forensics/__init__.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/__init__.py) (`36 B`)
-  - [`forensics/visualizer.py`](forensics/visualizer.py) == [`identity-screening-app/.../backend/forensics/visualizer.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/visualizer.py) (`2,197 B`)
-  - [`public/favicon.svg`](public/favicon.svg) == [`identity-screening-app/.../public/favicon.svg`](identity-screening-app-completed/identity-screening-app/public/favicon.svg) (`9,522 B`)
-  - [`public/icons.svg`](public/icons.svg) == [`identity-screening-app/.../public/icons.svg`](identity-screening-app-completed/identity-screening-app/public/icons.svg) (`5,055 B`)
+  - [`forensics/__init__.py`](forensics/__init__.py) == [`backend/forensics/__init__.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/__init__.py) (`36 B`)
+  - [`forensics/visualizer.py`](forensics/visualizer.py) == [`backend/forensics/visualizer.py`](identity-screening-app-completed/identity-screening-app/backend/forensics/visualizer.py) (`2,197 B`)
+  - [`public/favicon.svg`](public/favicon.svg) == [`app/public/favicon.svg`](identity-screening-app-completed/identity-screening-app/public/favicon.svg) (`9,522 B`)
+  - [`public/icons.svg`](public/icons.svg) == [`app/public/icons.svg`](identity-screening-app-completed/identity-screening-app/public/icons.svg) (`5,055 B`)
 
 #### Evolved / Divergent File Pairs
 - **v2.0 vs. v4.0 Forensic Modules:** Seven modules (`analyzer.py`, `barcode_engine.py`, `mrz_engine.py`, `ocr_engine.py`, `preprocessor.py`, `reporting_engine.py`, `validation.py`) exist in both [`backend/forensics/`](identity-screening-app-completed/identity-screening-app/backend/forensics/) (v2.0 app baseline) and root [`forensics/`](forensics/) (v4.0 expanded engine adding Aadhaar Verhoeff/QR, PDF rendering, source classification, and ID masking).
@@ -651,7 +651,7 @@ SIH_Research_Material/
 | [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) | Architecture Spec (MD) | 740 lines (58.6 KB) | 30-part TrustLens strategy, threat model & API spec |
 | [`ML ForgeryDetection`](ML%20ForgeryDetection) | Placeholder | 2 bytes (`CRLF`) | Empty upload stub (likely intended for Dai et al. PDF) |
 | [`forensics/`](forensics/) | Python Package | 15 files | v4.0 forensic, biometric, liveness, risk & auth engine |
-| [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) | Full-Stack App | 66 files | React 19 + FastAPI v2.0 document screening platform |
+| [`identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) | Full-Stack App | 66 files | React 19 + FastAPI v2.0 document screening platform |
 | [`data/`](data/) | JSON Store | 2 files (`users.json`, `verifications.json`) | Runtime test accounts & 14 verification case records |
 | [`faces/`](faces/) | Image Crops | 98 JPGs | Extracted document (`65`) & selfie (`33`) face crops |
 | [`models/`](models/) & [`public/`](public/) | Model & WASM Assets | 10 files (`1` in `models/`, `9` in `public/`) | YuNet ONNX (`232.6 KB`), MediaPipe `face_landmarker.task` & 6 WASM files, 2 SVGs |
