@@ -7,7 +7,7 @@
 ![Sponsor](https://img.shields.io/badge/Sponsoring_Ministry-MHA%2C_Gov._of_India-8957e5?style=flat-square)
 ![Stack](https://img.shields.io/badge/Prototype-FastAPI_%2B_React_19_%2B_OpenCV-0969da?style=flat-square)
 
-> **Research & Prototype Repository** covering academic literature, architectural synthesis, forensic engines, test artifacts, and a full-stack identity screening prototype for Smart India Hackathon 2026 Problem Statement **SIH26188**.
+> **Research & Prototype Repository** — Academic literature (`3` full papers + `2` synthesized reviews), architectural planning specifications (`TrustLens`), synthetic/test fixtures, an expanded `v4.0` Python forensic engine (`15` modules), and a `v2.0` full-stack React + FastAPI verification prototype for Smart India Hackathon 2026 Problem Statement **SIH26188**.
 
 ---
 
@@ -870,4 +870,12 @@ Grounded in Section VIII of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detect
 | **Dec 10, 2026** | `f316548` – `7252f2f` | Architecture spec, Claude/PDF roadmaps, ChatGPT gap report, 3 academic PDFs, and [`ML ForgeryDetection`](ML%20ForgeryDetection) stub |
 | **Dec 11, 2026** | Feature branch `docs/comprehensive-readme-documentation` | Incremental 50-commit documentation sprint building this repository `README.md` |
 
-[Back to Contents](#top)
+---
+
+<p align="center">
+  <a href="#top">Back to Top</a> ·
+  <a href="#8-literature-review">Literature Review</a> ·
+  <a href="#16-implemented-forensic-engine-and-web-application">Forensic Engine</a> ·
+  <a href="#19-repository-structure-and-navigation-index">Repository Index</a> ·
+  <a href="#20-prototype-setup-api-reference-and-missing-assets">Setup &amp; API</a>
+</p>
