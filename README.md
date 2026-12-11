@@ -158,7 +158,32 @@ Both [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Cla
 
 ---
 
-<!-- SECTION_7_METHODOLOGY -->
+## 7. Research and Experimental Methodology
+
+The repository follows a structured **Evidence -> Gap -> Baseline -> Prototype** research methodology documented across [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) and [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md):
+
+### 1. Systematic Literature Synthesis (PRISMA-Grounded)
+- Anchored on Ruiz et al. (2025), which follows the **PRISMA** systematic review protocol across 29 primary ID-PAD studies (2020–2025), combined with face-PAD and broader identity-fraud surveys.
+- Claims in the architecture spec are explicitly tagged by provenance (`[SIH-CONFIRMED]`, `[SIH-INFERRED]`, `[PAPER-n]`, `[WEB]`, `[OUR DESIGN]`) to prevent mixing verified findings with design assumptions.
+
+### 2. Evaluation Metrics (ISO/IEC 30107-3 Standard)
+Rather than relying solely on raw accuracy (which obscures asymmetric false-accept vs. false-reject errors), the research plan adopts standard Presentation Attack Detection metrics:
+- **APCER** (*Attack Presentation Classification Error Rate*): Share of spoof/forged presentations falsely accepted as bona fide.
+- **BPCER** (*Bona Fide Presentation Classification Error Rate*): Share of genuine presentations falsely rejected as attacks.
+- **ACER** (*Average Classification Error Rate*): Mean of APCER and BPCER.
+- **EER** (*Equal Error Rate*): Operating threshold where false acceptance equals false rejection.
+- **FAR / FRR / ROC-AUC** for 1:1 biometric face verification, and **Precision / Recall / F1** for region-level tampering localization.
+
+### 3. Planned Generalization & Ablation Protocol
+To prevent dataset leakage and memorization, [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md#L436-L458) specifies:
+- **Document-Level Stratification:** Splitting by physical/mock document ID rather than frame/image level so no document appears in both calibration and test splits.
+- **Held-Out Unseen-Attack Split:** Holding out at least one manipulation family during threshold tuning to measure true open-set generalization.
+- **Held-Out Document-Template / Domain-Shift Split:** Evaluating across unseen document templates, lighting, blur, and compression conditions.
+- **Baseline Ladder:** Comparing (B1) OCR+MRZ rules, (B2) binary CNN classifier, (B3) OCR+CNN, and (B4) naive-average multimodal fusion against learned/calibrated fusion.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_8_LIT_REVIEW -->
 
