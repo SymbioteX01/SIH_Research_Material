@@ -719,7 +719,34 @@ To maintain strict factual accuracy, the following referenced materials are **no
 
 ---
 
-<!-- SECTION_21_REFERENCES -->
+## 21. Technical References and Citations
+
+### Primary Literature & Synthesized Core Sources
+
+1. **Ruiz, E. M., Tapia, J. E., Soto, R. T., & Busch, C. (2025).** *Identity Card Presentation Attack Detection: A Systematic Review.* `arXiv:2511.06056` (22 pp., PRISMA SLR covering 2020–2025).
+2. **Baweja, Y., Oza, P., Perera, P., & Patel, V. M. (2020).** *Anomaly Detection-Based Unknown Face Presentation Attack Detection.* IEEE/IAPR International Joint Conference on Biometrics (IJCB 2020), `arXiv:2007.05856` (9 pp.).
+3. **Tian, Y., Zhang, K., Wang, L., & Sun, Z. (2020).** *Face Anti-Spoofing by Learning Polarization Cues in a Real-World Scenario.* CASIA / `arXiv:2003.08024` (7 pp.).
+4. **Dai, Alonso, & Gutiérrez-Meana (2025).** *A Machine Learning Framework for Forgery Detection in Digital ID Documents.* *Journal of Innovation Management*, Vol. 13(2), EU Horizon 2020 IMPULSE Project (Grant 101004459). *(Synthesized in roadmap; PDF not bundled).*
+5. **Zhang, Gill, Liu, & Anwar (2025).** *AI-Based Identity Fraud Detection: A Systematic Review.* UTS / `arXiv:2501.09239` (43-paper SLR). *(Synthesized in roadmap; PDF not bundled).*
+
+### Additional Literature Catalogued in `Chatgpt_Summarization.pdf`
+6. **FakeIDet2 (2025/2026):** *Privacy-aware detection of fake identity documents: methodology, benchmark, and improved algorithms* (`arXiv:2508.11716`).
+7. **EdgeDoc (2025):** *Hybrid CNN-Transformer Model for Accurate Forgery Detection and Localization in ID Documents* (Idiap Research Report `RR-08-2025`).
+8. **Improving Presentation Attack Detection for ID Cards on Remote Verification Systems (2023)** (`arXiv:2301.09542`).
+9. **MIDV-2020 (2021/2022):** *A Comprehensive Benchmark Dataset for Identity Document Analysis* (`arXiv:2107.00396`).
+10. **IDNet (2024):** *A Novel Dataset for Identity Document Analysis and Fraud Detection* (`arXiv:2408.01690`).
+11. **Guilloche Pattern Authentication (2022)** (`arXiv:2206.10989`), **Open Set Face Anti-Spoofing (2021)** (ACM MM '21), and **Deep Transfer Learning for Face PAD (2022)** (`doi:10.1007/s12559-022-10037-z`).
+
+### Technical Standards Referenced in Code & Architecture
+- **ICAO Doc 9303** (*Machine Readable Travel Documents*, TD1/TD2/TD3 check-digit specification).
+- **ISO/IEC 30107-3** (*Information Technology — Biometric Presentation Attack Detection — Part 3: Testing and Reporting*).
+- **UIDAI Verhoeff Checksum** (12-digit Aadhaar validation dihedral algorithm).
+
+<!-- CITATION_LINKS -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_22_GLOSSARY_ABBR -->
 
