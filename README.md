@@ -541,7 +541,31 @@ A full SHA-256 content audit across all **199 tracked files** identified **14 ex
 
 ---
 
-<!-- SECTION_18_VISUALS_WORKFLOW -->
+## 18. Visual Evidence and Verification Workflow
+
+### 18.1 Synthetic Test Images and ELA Heatmap Outputs
+
+The repository includes synthetic verification images and generated Error Level Analysis (ELA) heatmaps produced by [`test_e2e.py`](identity-screening-app-completed/identity-screening-app/backend/test_e2e.py):
+
+| Artifact | Dimensions | Purpose |
+|---|---|---|
+| [`tampered_test.jpg`](identity-screening-app-completed/identity-screening-app/tampered_test.jpg) | `600 x 400` RGB | Synthetic gray image with an embedded high-noise square patch used to verify ELA tampering localization |
+| [`test_doc.jpg`](identity-screening-app-completed/identity-screening-app/test_doc.jpg) | `600 x 400` RGB | Minimal black baseline test image for negative/quality checks |
+| [`heatmap_1dbdca301d.jpg`](identity-screening-app-completed/identity-screening-app/backend/static/heatmaps/heatmap_1dbdca301d.jpg) | `900 x 600` RGB | E2E synthetic passport (*Republic of Cyberia*) ELA thermal overlay highlighting `[ELA_ARTIFACT]` zones over text & MRZ |
+| [`heatmap_bde4b29abb.jpg`](identity-screening-app-completed/identity-screening-app/backend/static/heatmaps/heatmap_bde4b29abb.jpg) | `800 x 500` RGB | E2E synthetic driver license (*State of Pacifica*) ELA overlay flagging spliced noisy photo & field boxes |
+| [`hero.png`](identity-screening-app-completed/identity-screening-app/src/assets/hero.png) | `343 x 361` PNG | Frontend layered illustration asset (`src/assets/`) |
+
+<p align="center">
+  <img src="identity-screening-app-completed/identity-screening-app/backend/static/heatmaps/heatmap_1dbdca301d.jpg" alt="Synthetic Passport ELA Heatmap" width="47%" />
+  <img src="identity-screening-app-completed/identity-screening-app/backend/static/heatmaps/heatmap_bde4b29abb.jpg" alt="Synthetic Driver License ELA Heatmap" width="47%" />
+</p>
+<p align="center"><em>Left: Synthetic passport ELA overlay (<code>heatmap_1dbdca301d.jpg</code>). Right: Synthetic driver license ELA overlay flagging spliced photo region (<code>heatmap_bde4b29abb.jpg</code>).</em></p>
+
+<!-- WORKFLOW_MERMAID -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_19_STRUCTURE_INDEX -->
 
