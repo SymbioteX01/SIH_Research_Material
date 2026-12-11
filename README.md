@@ -304,7 +304,26 @@ Synthesizing the presentation-attack taxonomy in [`Real_one_fake_Detection.pdf`]
 
 ---
 
-<!-- SECTION_10_RELATED_WORK -->
+## 10. Related Work and Commercial Landscape
+
+[`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md) (Parts 3 & 24–25) conducts an explicit **novelty stress-test** against commercial eKYC vendors and academic multi-stage architectures so the team avoids claiming already-solved engineering as novel research:
+
+### Commercial & Academic Benchmark Context
+
+| System / Category | Documented Capabilities | Limitation Relative to SIH26188 Focus |
+|---|---|---|
+| **IMPULSE eID (`P2`, Dai et al., 2025)** | Deployed across 5 EU countries; combines OCR, ICAO MRZ, SIFT copy-move, character one-class SVM, and face score | Uses naive score averaging; lacks face liveness and cross-field semantic checks |
+| **Enterprise KYC Platforms (e.g., Signzy-class, Sumsub)** | Sub-5s OCR across thousands of templates, pixel/MRZ forensics, biometric match, liveness, AML screening | Commercial black-box scoring optimized for known attack types; limited per-decision forensic transparency |
+| **Deepfake / GenAI ID Detectors (e.g., Shufti Pro, TrueDoc)** | Pixel/MRZ/font forensics and per-field trust indicators targeting GenAI fake IDs | Proprietary commercial products without open-set anomaly distance attribution |
+| **Academic Multi-Stage Hybrids (`P5`, Ruiz et al.)** | Two-stage MobileNetV2, MMDT trace disentanglement, DINOv2/CLIP fine-tuning | Best public IJCB 2025 benchmarks still show 6.36%–11.34% EER; heavy compute/data requirements |
+
+### Honest Novelty Assessment (from Architecture Spec)
+- **Non-Novel ("RED"):** Bare multimodal integration of OCR + MRZ + ELA/copy-move + face match + liveness is an established engineering pattern, not a research invention.
+- **Defensible Contribution ("YELLOW"):** Framing whole-document + biometric screening around **transparent, evidence-first decision support** (Reason Cards, localized heatmaps, checksum breakdowns, and planned open-set anomaly distance scoring) that routes ambiguous cases to human reviewers rather than emitting opaque pass/fail probabilities.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_11_FINDINGS -->
 
