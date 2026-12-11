@@ -218,7 +218,21 @@ Five core papers form the primary analytical backbone of [`SIH26188_Research_Roa
   - **The Synthetic Utility Gap:** Perceptual image realism metrics (e.g., FID) fail to predict downstream forensic utility; models trained on synthetic GAN outputs risk overfitting to generator artifacts rather than real attack cues.
   - **The Paradigm & XAI Gap:** Foundation models generalize better than scratch-trained CNNs, yet forensically-aware XAI (attributing pixel-level artifacts rather than generic heatmaps) remains largely unsolved.
 
-<!-- LIT_P3_BAWEJA -->
+### 8.2 Baweja, Oza, Perera, & Patel (2020) — Anomaly-Based Unknown Face PAD (`P3`)
+
+- **Source File:** [`Anomaly Detection-Based Unknown Face Presentation Attack Detection.pdf`](Anomaly%20Detection-Based%20Unknown%20Face%20Presentation%20Attack%20Detection.pdf) (9 pages, IJCB 2020, `arXiv:2007.05856`, reference code: `https://github.com/yashasvi97/IJCB2020_anomaly`)
+- **Core Problem:** Binary two-class face anti-spoofing classifiers overfit to known spoof types and degrade when confronted with *unseen* presentation attacks.
+- **Proposed Method:** End-to-end one-class anomaly detection trained **exclusively on bona fide (real) face images** using a VGGFace (`fc6`, 4096-D) backbone, a **pseudo-negative Gaussian class** centered on a weighted adaptive running mean of genuine features, and **Pairwise Confusion (PC) loss** to suppress identity-specific variance.
+- **Reported Protocol 1 Results (ACER %, lower is better; Table 1 of the paper):**
+
+| Dataset | Best One-Class Baseline | Proposed Method (ACER %) | Proposed (APCER %, BPCER %) |
+|---|---|---|---|
+| **Replay-Attack** (1,300 videos, 50 IDs) | 30.096 (OC-GMM) | **20.739** | (25.047, 16.539) |
+| **Rose-Youtu** (3,350 videos, 20 IDs) | 35.808 (OC-CNN) | **31.623** | (35.573, 27.673) |
+| **OULU-NPU** (4,950 videos, 55 IDs) | 45.185 (MD) | **30.242** | (38.632, 21.852) |
+| **Spoof in Wild (SiW)** (4,478 videos, 165 IDs) | 36.994 (OC-CNN) | **23.335** | (23.482, 23.187) |
+
+- **Relevance & Caveat:** Validates the core principle that *training on bona fide distributions generalizes better to unseen attacks* than enumerating attack classes. However, all experiments evaluate webcam/mobile face videos rather than identity documents.
 
 <!-- LIT_P4_TIAN -->
 
