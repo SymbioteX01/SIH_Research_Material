@@ -507,7 +507,24 @@ Implemented in [`forensics/reporting_engine.py`](forensics/reporting_engine.py) 
 
 ---
 
-<!-- SECTION_17_REPO_ARTIFACTS -->
+## 17. Datasets, Models, and Duplicate Artifact Analysis
+
+### 17.1 Local Operational Data & Extracted Face Crops
+
+| Path | Count / Structure | Observed Contents |
+|---|---|---|
+| [`data/users.json`](data/users.json) | 20 user records (`9.9 KB`) | `2` `INDIVIDUAL` and `18` `ORGANISATION` accounts (demo accounts `user@sentinel.ai`, `bank@sentinel.ai`, plus E2E/test accounts) with PBKDF2-SHA256 `password_hash` and `salt` |
+| [`data/verifications.json`](data/verifications.json) | 14 verification records (`16.2 KB`) | `10` `VERIFIED` and `4` `HIGH RISK` case records (`11` `NATIONAL_ID (AADHAAR)`, `3` `NATIONAL_ID`; `13` Document, `1` Physical Camera Capture) containing `case_id`, `evidence_sha256`, `reasons`, `liveness_passed`, `face_similarity`, and `ocr_fields` |
+| [`faces/`](faces/) | 98 JPEG images | **65** `doc_face_<hex>.jpg` crops extracted from documents and **33** `selfie_face_<hex>.jpg` crops saved during verification runs |
+
+> [!CAUTION]
+> [`data/users.json`](data/users.json), [`data/verifications.json`](data/verifications.json), and [`faces/`](faces/) represent local runtime test state persisted by [`forensics/auth_engine.py`](forensics/auth_engine.py) and [`forensics/face_engine.py`](forensics/face_engine.py). Treat these artifacts strictly as non-public test/verification fixtures and do not redistribute facial crops.
+
+<!-- ARTIFACTS_DUPS -->
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_18_VISUALS_WORKFLOW -->
 
