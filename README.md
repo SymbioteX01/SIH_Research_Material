@@ -204,7 +204,7 @@ Five core papers form the primary analytical backbone of [`SIH26188_Research_Roa
 
 ### 8.1 Ruiz, Tapia, Soto, & Busch (2025) — Identity Card PAD Systematic Review (`P5`)
 
-- **Source File:** [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (22 pages, 50+ references, `arXiv:2511.06056`)
+- **Source File:** [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (22 pages, 67 references, `arXiv:2511.06056`)
 - **Methodology:** PRISMA-compliant Systematic Literature Review covering **29 primary studies** (16 methodology papers and 13 dataset papers) published between 2020 and 2025.
 - **Methodological Evolution Traced:**
   1. **Generic CNN Classifiers & Multi-Stage Hybrids:** MobileNetV2/CNN pipelines separating composite attacks from physical print/screen attacks (e.g., two-stage Chilean ID card systems).
@@ -351,7 +351,7 @@ Per Table III of [`Real_one_fake_Detection.pdf`](Real_one_fake_Detection.pdf) (p
 | **SIDTD** | 10 European types (from MIDV-2020) | Digital mock-up templates | Digital composite (crop-replace, inpainting) | 1K bona fide templates / 68K clips; 1.2K attack templates / 7.2K clips |
 | **IDNet** | 20 types (10 U.S. states, 10 EU countries) | AI-generated synthetic templates | Composite, face morph, portrait swap, text replace, mixed | 837,060 images (119.5K bona fide + 717K attack) |
 | **Syn-IDPASS** | 3 European passport types (ICAO-9303) | Synthetic digital templates | Print (3K), screen recapture (3K) | 9,000 images |
-| **RSCID** | Student ID cards (BID recaptured) | Real student cards (non-ICAO) + plastic | Print, screen, plastic substrate | 132 genuine + recaptures (1,104 total per roadmap summary) |
+| **RSCID** | Student ID cards (BID recaptured) | Real student cards (non-ICAO) + plastic | Print, screen, plastic substrate | 132 genuine captured images listed in `P5` Table III (1,104 total images cited in `SIH26188_Research_Roadmap`) |
 | **FantasyID** | Multiple IDs + resident permit | Synthetic digital templates + real faces | Print, capture, digital face-swap & text inpainting | 1,086 bona fide/synthetic images |
 | **FakeIDet / FakeIDet2** | Spanish ID cards | **Real document patches** (anonymized) | Print (laminated), screen, composite | FakeIDet: 48,400 patches (30 docs); FakeIDet2: >900K patches (2,000 IDs) |
 | **Face-PAD Benchmarks (`P3`)** | Webcam/mobile facial videos | Real human subjects | Print, video replay, 3D mask | Replay-Attack (1,300), Rose-Youtu (3,350), OULU-NPU (4,950), SiW (4,478) |
@@ -421,7 +421,7 @@ A critical distinction in this repository is the difference between the **planne
 
 ## 16. Implemented Forensic Engine and Web Application
 
-The repository hosts two code generations: a **v4.0 expanded forensic engine** in root [`forensics/`](forensics/) (15 Python files, ~4,386 lines added on Dec 3, 2026) and a **v2.0 full-stack web application** in [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/).
+The repository hosts two code generations: a **v4.0 expanded forensic engine** in root [`forensics/`](forensics/) (15 Python files, 4,386 git insertions in commit `7244261`) and a **v2.0 full-stack web application** in [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/).
 
 ### 16.1 Root Forensic Engine Modules (`forensics/`)
 
@@ -654,7 +654,7 @@ SIH_Research_Material/
 | [`identity-screening-app-completed/identity-screening-app/`](identity-screening-app-completed/identity-screening-app/) | Full-Stack App | 66 files | React 19 + FastAPI v2.0 document screening platform |
 | [`data/`](data/) | JSON Store | 2 files (`users.json`, `verifications.json`) | Runtime test accounts & 14 verification case records |
 | [`faces/`](faces/) | Image Crops | 98 JPGs | Extracted document (`65`) & selfie (`33`) face crops |
-| [`models/`](models/) & [`public/`](public/) | Model & WASM Assets | 9 files | YuNet ONNX (`232.6 KB`), MediaPipe task & WASM binaries |
+| [`models/`](models/) & [`public/`](public/) | Model & WASM Assets | 10 files (`1` in `models/`, `9` in `public/`) | YuNet ONNX (`232.6 KB`), MediaPipe `face_landmarker.task` & 6 WASM files, 2 SVGs |
 
 [Back to Contents](#top)
 
