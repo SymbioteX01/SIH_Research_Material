@@ -234,7 +234,20 @@ Five core papers form the primary analytical backbone of [`SIH26188_Research_Roa
 
 - **Relevance & Caveat:** Validates the core principle that *training on bona fide distributions generalizes better to unseen attacks* than enumerating attack classes. However, all experiments evaluate webcam/mobile face videos rather than identity documents.
 
-<!-- LIT_P4_TIAN -->
+### 8.3 Tian, Zhang, Wang, & Sun (2020) — Polarization-Cue Face Anti-Spoofing (`P4`)
+
+- **Source File:** [`Face Anti-Spoofing by Learning Polarization.pdf`](Face%20Anti-Spoofing%20by%20Learning%20Polarization.pdf) (7 pages, CASIA, `arXiv:2003.08024`)
+- **Core Problem:** RGB and grayscale face liveness models struggle across changing lighting and unseen spoofs because 2D appearance cues miss underlying physical material differences.
+- **Proposed Method:** Capture full-Stokes polarization imagery to derive **Degree of Linear Polarization (DOLP)** images ($\text{DOLP} = \sqrt{Q^2 + U^2} / I$), then train a **MobileNetV2** classifier to distinguish real human skin from spoof substrates (paper, screen, mask).
+- **Reported Results on Private `Face-DOLP` Dataset (Table 1 of the paper):**
+
+| Input Modality | EER | TPR @ FPR = 1e-2 | TPR @ FPR = 1e-3 |
+|---|---|---|---|
+| RGB | 28.48% | 0.2837 | 0.0186 |
+| Grayscale | 25.88% | 0.4744 | 0.2674 |
+| **DOLP (Polarization)** | **0.0%** | **1.0** | **1.0** |
+
+- **Critical Operational Takeaway:** As documented in [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md#L104-L106) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md#L24), this approach requires specialized polarization camera hardware absent on standard smartphones, and the 0.0% EER on an unspecified-size, non-public dataset cannot be assumed reproducible without cross-dataset evaluation. Consequently, it serves as an explicit *what-not-to-build* boundary for this software-track project.
 
 <!-- LIT_SECONDARY -->
 
