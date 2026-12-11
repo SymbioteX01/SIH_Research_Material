@@ -480,7 +480,17 @@ Defined in [`forensics/config.py`](forensics/config.py) and executed in [`forens
 - **ICAO Doc 9303 MRZ Engine ([`mrz_engine.py`](forensics/mrz_engine.py)):** Computes modulo-10 check digits with repeating weights `[7, 3, 1]` across **TD3** (Passports: 2 lines x 44 chars), **TD1** (National IDs: 3 lines x 30 chars), and **TD2** (IDs/Visas: 2 lines x 36 chars). Returns `VERIFIED`, `FAILED`, `INVALID`, or `NOT_APPLICABLE` (non-MRZ IDs are *not* penalized).
 - **1D/2D Barcode & Aadhaar QR ([`barcode_engine.py`](forensics/barcode_engine.py)):** Uses `zxing-cpp` and OpenCV to decode QR, PDF417, DataMatrix, Aztec, Code 128, Code 39, and EAN-13. In v4.0, `parse_aadhaar_qr_payload()` parses UIDAI `<PrintLetterBarcodeData ... />` XML attributes (masked UID, name, DOB/YOB, gender, address) and cross-matches decoded payloads against OCR fields (`MATCH`, `MISMATCH`, `INVALID`, `NOT_FOUND`).
 
-<!-- IMPL_BIOMETRICS -->
+### 16.5 Biometric Face Matching, Active Liveness, and Bundled Models
+
+- **1:1 Face Verification ([`face_engine.py`](forensics/face_engine.py)):**
+  - Detects and crops facial regions from both the uploaded document and live selfie using **OpenCV YuNet** (`face_detection_yunet_2023mar.onnx`), with lighting normalization and crop quality checks (`min_face_crop_size: 64`, `min_selfie_blur_laplacian: 20.0`).
+  - Compares 128-dimensional facial embeddings via **OpenCV SFace** (`face_recognition_sface_2021dec.onnx` expected in `models/`), classifying cosine similarity `>= 70.0%` as pass and `60.0%–69.9%` as manual review.
+- **Active 3D Liveness ([`liveness_engine.py`](forensics/liveness_engine.py)):**
+  - Backend session tracker computing a **dual-cue Eye Aspect Ratio (EAR) proxy** (`calculate_eye_aperture()` combining vertical Sobel gradient variance, Otsu dark-iris span, and skin-pupil contrast; blink threshold `< 0.20` for `2+` consecutive frames) and **3D head-pose yaw** (`calculate_head_pose_yaw()`, `>= 14.0°`).
+- **Bundled Model & WASM Runtime Assets:**
+  - [`models/face_detection_yunet_2023mar.onnx`](models/face_detection_yunet_2023mar.onnx) (232.6 KB) — YuNet ONNX face detector.
+  - [`public/models/face_landmarker.task`](public/models/face_landmarker.task) (3.76 MB) — MediaPipe FaceLandmarker model bundle.
+  - [`public/wasm/`](public/wasm/) — MediaPipe Vision WASM binaries (`vision_wasm_internal.js/.wasm`, `vision_wasm_module_internal.js/.wasm`, `vision_wasm_nosimd_internal.js/.wasm`) for client-side landmark inference.
 
 <!-- IMPL_REPORTING -->
 
