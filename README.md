@@ -60,7 +60,24 @@ Rather than serving as a single-purpose code drop, this repository preserves the
 
 ---
 
-<!-- SECTION_2_OVERVIEW -->
+## 2. Research Overview
+
+Modern remote identity verification workflows—spanning digital banking KYC, immigration checkpoints, and law-enforcement verification desks—face two converging threats:
+
+1. **Identity Document Presentation Attacks & Forgeries (Document PAD):** Printed copies, screen-replayed photos, digital copy-move tampering, character imitation, splicing/portrait swaps, and AI-generated synthetic IDs.
+2. **Biometric Face Presentation Attacks (fPAD):** Printed selfie photos, video/screen replay attacks, 3D masks, and deepfake spoofs submitted during live selfie capture.
+
+A central finding across the collected literature is that **document forensics** and **face anti-spoofing** have evolved largely as separate research communities with minimal cross-pollination. Meanwhile, deployed verification systems frequently reduce heterogeneous signals to opaque confidence percentages or naive score averages without telling a human reviewer *why* a case was flagged.
+
+This repository documents the investigation and prototyping of a **multi-modal, explainable identity screening system** that brings together:
+- **Document Forensics:** Source classification, quality gating, Error Level Analysis (ELA), and local texture/edge anomaly localization.
+- **Document Intelligence:** Local ONNX OCR field extraction, ICAO Doc 9303 MRZ check-digit validation, UIDAI Aadhaar Verhoeff checksum verification, and 1D/2D barcode/QR cross-matching.
+- **Biometric & Liveness Verification:** YuNet/SFace 128-dimensional face matching paired with active blink/head-pose liveness checks and MediaPipe FaceLandmarker WASM runtime assets.
+- **Explainable Risk Fusion & Audit Reporting:** Weighted multi-modal scoring producing human-readable Reason Cards, visual heatmaps, and SHA-256-hashed PDF/JSON dossiers aligned with Indian National Cyber Crime Reporting Portal workflows.
+
+[Back to Contents](#top)
+
+---
 
 <!-- SECTION_3_BACKGROUND -->
 
