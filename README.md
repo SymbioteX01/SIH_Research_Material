@@ -249,7 +249,25 @@ Five core papers form the primary analytical backbone of [`SIH26188_Research_Roa
 
 - **Critical Operational Takeaway:** As documented in [`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md#L104-L106) and [`TrustLens_SIH26188_Architecture (1).md`](TrustLens_SIH26188_Architecture%20%281%29.md#L24), this approach requires specialized polarization camera hardware absent on standard smartphones, and the 0.0% EER on an unspecified-size, non-public dataset cannot be assumed reproducible without cross-dataset evaluation. Consequently, it serves as an explicit *what-not-to-build* boundary for this software-track project.
 
-<!-- LIT_SECONDARY -->
+### 8.4 Secondary Literature Synthesized in Project Planning Documents
+
+In addition to the three academic PDFs stored directly in the repository, the planning corpus ([`SIH26188_Research_Roadmap(Claude AI).md`](SIH26188_Research_Roadmap%28Claude%20AI%29.md) and [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf)) synthesizes two further core papers (`P1`, `P2`) and several priority follow-up works:
+
+1. **Dai, Alonso, & Gutiérrez-Meana (2025) — IMPULSE Digital ID Forgery Framework (`P2`, Secondary Summary):**
+   - *Context:* Deployed EU Horizon 2020 IMPULSE system (Grant `101004459`, *Journal of Innovation Management*, Vol. 13(2)), evaluated on 104 genuine consortium-donated documents (72 ID cards, 32 passports; 174 genuine images) plus 348 simulated forged images.
+   - *Pipeline Reported in Roadmap:* LSTM-based OCR (Tesseract/EasyOCR), ICAO 9303 MRZ checksums (**98.41%** on 103 images), SIFT + DBSCAN copy-move detection (**92%** on 348 images), one-class SVM character-morphology forgery detection (**89.04%** on 209 images), and visual "forgery proof image" overlays.
+   - *Admitted Gap:* Uses a **naive average** for global risk scoring and explicitly flags gradient-descent weight optimization as future work; lacks face presentation-attack detection.
+   - *Repository Note:* [`ML ForgeryDetection`](ML%20ForgeryDetection) appears to be an empty 2-byte placeholder where this paper was intended to be uploaded.
+
+2. **Zhang, Gill, Liu, & Anwar (Jan 2025) — AI-Based Identity Fraud Detection SLR (`P1`, Secondary Summary):**
+   - *Context:* Systematic review of 43 papers (2020–2024) across IEEE, ACM, ScienceDirect, and Scopus (`arXiv:2501.09239`).
+   - *Contribution:* Distinguishes initial *authentication* (biometric recognition and visual anomaly detection) from *continuous authentication* (UEBA), noting limited transferability and lack of diverse public data across 33–47% of reviewed visual-anomaly papers.
+
+3. **Additional Priority Works Catalogued in [`Chatgpt_Summarization.pdf`](Chatgpt_Summarization.pdf) (Pages 3 & 8–9):**
+   - **FakeIDet2 (2025/2026)** (`arXiv:2508.11716`): Patch embedding extractor + fusion on >900K real/fake ID patches with an unseen-attack protocol.
+   - **EdgeDoc (2025)** (`George_Idiap-RR-08-2025.pdf`): Hybrid CNN-Transformer + NoisePrint auxiliary features for ID forgery detection and localization.
+   - **Improving PAD for ID Cards (2023)** (`arXiv:2301.09542`): Two-stage MobileNetV2 baseline for remote ID verification.
+   - **Guilloche Pattern Authentication (2022)** (`arXiv:2206.10989`) and **Open Set Face Anti-Spoofing (2021)** (`MM '21`).
 
 <!-- LIT_MATRIX -->
 
